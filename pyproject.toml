@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kernelft"
+version = "1.6.0"
+description = "Qt image workstation with cumulative filters, custom kernels and a persistent gallery"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6>=6.8,<7",
+    "opencv-python",
+    "numpy",
+    "platformdirs",
+    "SQLAlchemy>=2",
+    "cachetools",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "pytest-mock", "build", "Pillow", "hypothesis"]
+ai = ["onnxruntime>=1.20,<2", "onnx>=1.17,<2"]
+
+[project.scripts]
+kernelft = "kernelft.ui.qt.app:main"
+
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.setuptools.packages.find]
+include = ["kernelft*"]
+
+[tool.setuptools.package-data]
+"kernelft.ui" = ["assets/*.png", "assets/*.ico", "assets/docs/*.png", "assets/docs/*.json"]
+"kernelft.ui.qt" = ["styles/*.qss"]
+"kernelft" = ["release.json", "CHANGELOG.md", "bundled_model/*.json", "bundled_model/*.onnx", "bundled_model/*.md", "bundled_instructir/*.json", "bundled_instructir/*.onnx", "bundled_instructir/*.npz", "bundled_instructir/*.md", "bundled_instructir/*.txt", "bundled_planner/*.gguf", "bundled_planner/*.exe", "bundled_planner/*.dll", "bundled_planner/*.md", "bundled_planner/*.json", "bundled_planner/LICENSE*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

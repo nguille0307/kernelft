@@ -1,0 +1,5 @@
+* text=auto eol=lf
+kernelft/bundled_instructir/*.onnx -text
+kernelft/bundled_instructir/*.npz -text
+kernelft/bundled_instructir/bge-tokenizer.json -text
+kernelft/bundled_planner/runtime-files.json -text

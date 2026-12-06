@@ -1,0 +1,85 @@
+{
+  "engine": "kernelft.infrastructure.image_processor.OpenCVImageProcessor",
+  "files": {
+    "blur.png": {
+      "height": 200,
+      "operation": "Filter: Blur",
+      "sha256": "4ee7c2c9465d5dec24ff736df1aa7049a3fb5de6551407bd2ad8d0857c4c1ad7",
+      "width": 320
+    },
+    "gabor.png": {
+      "height": 200,
+      "operation": "Filter: Gabor",
+      "sha256": "1d40ce4f61cc56f31b1f4354ccfa3c9499bb5906ce4abce28c359f9fab14c644",
+      "width": 320
+    },
+    "grayscale.png": {
+      "height": 200,
+      "operation": "Filter: Grayscale",
+      "sha256": "15c2671c1d4f6a9b81cbbb1a59b826a8e42e3667caf1789a40ac0b4a9238eea1",
+      "width": 320
+    },
+    "kernel-3.png": {
+      "height": 200,
+      "operation": "Custom kernel",
+      "sha256": "d92cb70a6239e72d123193eba2d349fae3a92d25323f3f166e81c6a2c26ad379",
+      "width": 320
+    },
+    "kernel-5.png": {
+      "height": 200,
+      "operation": "Custom kernel",
+      "sha256": "788800c90c6b7b7a680ceae440bf60b357787dca25c74177bbf8cc5bbba53416",
+      "width": 320
+    },
+    "kernel-7.png": {
+      "height": 200,
+      "operation": "Custom kernel",
+      "sha256": "7d73113a0e1fadd73e1f92cbb1efe93095ab18b8f2c743fab32bf77686d4fbab",
+      "width": 320
+    },
+    "morphology.png": {
+      "height": 200,
+      "operation": "Threshold followed by Dilate, Rectangle, radius 1, iterations 1",
+      "sha256": "24114bbc7a586a7950e83029d444cd12d092d9a62a0b1cb906a2ef6aba0df4ac",
+      "width": 320
+    },
+    "reference.png": {
+      "height": 200,
+      "operation": "synthetic_reference",
+      "sha256": "61e5fb3e091d833378c3724c87ff10a3bb67d82dbc079bf631310e69612d1b03",
+      "width": 320
+    },
+    "scharr.png": {
+      "height": 200,
+      "operation": "Filter: Scharr",
+      "sha256": "1f924a4171197666c60c6e6761a8417c24379367414d2df6ee51a6cc23919f91",
+      "width": 320
+    },
+    "sharpen.png": {
+      "height": 200,
+      "operation": "Filter: Sharpen",
+      "sha256": "9b50240d0f6f5f863a4d80fc97a0995608f049644c54f9d17c4b0f4522841208",
+      "width": 320
+    },
+    "sobel.png": {
+      "height": 200,
+      "operation": "Filter: Sobel X",
+      "sha256": "895abe0943684752a42c512a05915d9db54cfbdd21fb1509a7320d8ec8666211",
+      "width": 320
+    },
+    "threshold.png": {
+      "height": 200,
+      "operation": "Filter: Threshold",
+      "sha256": "585e11e5b2ae191f565c8b8c4e182b047080442367348b97e73e5abfec4a89b3",
+      "width": 320
+    },
+    "zone.png": {
+      "height": 200,
+      "operation": "Grayscale in lower-right four cells of a 3x3 grid",
+      "sha256": "41895cded89418f0fc0151112c60b74de749da5f86fcb4c52e3b60caa10a704b",
+      "width": 320
+    }
+  },
+  "generator": "tools/generate_doc_examples.py",
+  "seed": 20260830
+}

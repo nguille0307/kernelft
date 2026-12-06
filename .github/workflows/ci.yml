@@ -1,0 +1,64 @@
+name: CI
+
+# Runs the product test suite on the same OS and pinned dependency lock that the
+# Windows installer is built from, so "green" means "the shipped stack passes".
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: python -m pip install ruff==0.14.0
+      # Only errors that are always bugs: syntax errors, undefined names,
+      # invalid comparisons. Style is not enforced here. Research scripts in
+      # tools/ are excluded: their loop-scoped `del` cleanups trip F821.
+      - run: ruff check --select E9,F63,F7,F82 --output-format=github kernelft tests packaging
+
+  tests:
+    name: Tests (Windows, shipped lock)
+    runs-on: windows-latest
+    # About 8 minutes locally; several tests run real ONNX inference on CPU.
+    timeout-minutes: 30
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: packaging/requirements-windows.txt
+      - name: Install the release lock plus test tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r packaging/requirements-windows.txt
+          python -m pip install pytest pytest-mock
+          python -m pip install --no-deps -e .
+      - name: Run tests
+        # The 5 GB Qwen planner is never committed; its tests must skip cleanly.
+        run: python -m pytest -q -p no:cacheprovider --junitxml=test-results.xml
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results.xml
+          retention-days: 14

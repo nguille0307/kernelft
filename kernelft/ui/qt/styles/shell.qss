@@ -1,0 +1,957 @@
+/* Structural surfaces share the theme background. Inputs and active states
+   retain their separate colors; ASCII rules provide panel separation. */
+QWidget {
+    background: @background;
+    color: @content;
+    font-family: "@monospace";
+    font-size: 12px;
+}
+
+QLabel {
+    background: transparent;
+}
+
+QMainWindow,
+#application-shell,
+#workbench,
+#editor-area,
+#editor-splitter {
+    background: @background;
+}
+
+QWidget[role="ascii-header"] {
+    min-height: 25px;
+    max-height: 25px;
+    background: @background;
+}
+
+#header-title,
+#footer-status {
+    color: @active;
+    font-weight: 700;
+}
+
+#header-mark {
+    color: @structure_emphasis;
+    font-weight: 700;
+}
+
+#header-subtitle,
+#header-clock,
+#footer-shortcuts,
+QLabel[role="empty-state"],
+QLabel[role="shortcut-line"],
+#preview-source {
+    color: @secondary;
+}
+
+AsciiRule {
+    qproperty-lineColor: @structure;
+    background: transparent;
+}
+
+#navigation {
+    background: @background;
+}
+
+QWidget[role="ascii-panel"] {
+    qproperty-structureColor: @structure;
+    qproperty-titleColor: @content;
+    qproperty-panelBackgroundColor: @background;
+    background: @background;
+}
+
+QWidget[role="ascii-panel-body"],
+QWidget[role="ascii-field-row"],
+QWidget[role="status-row"],
+QWidget[role="editor-preview-pane"],
+QWidget[role="preview-toolbar"],
+QWidget[role="editor-inspector-pane"],
+QWidget[role="inspector-scroll-content"],
+QWidget[role="ascii-section"],
+QWidget[role="ascii-parameter"],
+QWidget[role="filter-controls"],
+QWidget[role="filter-parameter-box"],
+QWidget[role="tone-controls"],
+QWidget[role="inspector-action-row"] {
+    background: transparent;
+}
+
+#workspace-panel,
+#inspector-panel {
+    qproperty-panelBackgroundColor: @background;
+    background: @background;
+}
+
+#brand {
+    min-height: 27px;
+    color: @active;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+QPushButton[role="navigation"] {
+    min-height: 25px;
+    max-height: 25px;
+    padding: 0 8px;
+    background: transparent;
+    color: @secondary;
+    border: 0;
+    text-align: left;
+}
+
+QPushButton[role="navigation"][active="true"] {
+    color: @active;
+    font-weight: 700;
+}
+
+QPushButton[role="navigation"]:hover,
+QPushButton[role="navigation"]:focus {
+    background: @input;
+    color: @active;
+}
+
+QPushButton[role="ascii-action"] {
+    min-height: 23px;
+    max-height: 23px;
+    padding: 0 4px;
+    background: transparent;
+    color: @active;
+    border: 0;
+    font-weight: 700;
+}
+
+QPushButton[role="ascii-action"][primary="true"] {
+    color: @active;
+}
+
+QPushButton[role="ascii-action"][warning="true"] {
+    color: @accent;
+}
+
+QPushButton[role="ascii-action"]:hover,
+QPushButton[role="ascii-action"]:focus {
+    background: @input;
+    color: @accent_hover;
+}
+
+QPushButton[role="ascii-action"]:disabled {
+    color: @secondary;
+}
+
+QPushButton[role="ascii-toggle"] {
+    min-height: 25px;
+    max-height: 25px;
+    padding: 1px 6px;
+    color: @secondary;
+    border: 1px solid @structure;
+}
+
+QPushButton[role="ascii-toggle"][active="true"] {
+    color: @active;
+    background: @input;
+    border-color: @active;
+}
+
+QPushButton[role="ascii-toggle"]:hover,
+QPushButton[role="ascii-toggle"]:focus {
+    background: @input;
+    color: @accent_hover;
+    border-color: @accent_hover;
+}
+
+QPushButton[role="ascii-toggle"]:disabled {
+    color: @secondary;
+    border-color: @structure;
+}
+
+#save-editor-gallery {
+    min-height: 27px;
+    max-height: 27px;
+    margin-top: 2px;
+    border-top: 1px solid @structure;
+}
+
+QPushButton[role="zone-grid-toggle"] {
+    color: @secondary;
+}
+
+QPushButton[role="zone-grid-toggle"][active="true"] {
+    color: @active;
+}
+
+QPushButton[role="zone-grid-toggle"]:hover,
+QPushButton[role="zone-grid-toggle"]:focus {
+    background: @input;
+    color: @accent_hover;
+}
+
+QComboBox {
+    min-height: 23px;
+    max-height: 23px;
+    padding: 0 2px;
+    background: transparent;
+    color: @content;
+    border: 0;
+    border-bottom: 1px solid @structure;
+}
+
+QComboBox:focus {
+    background: @input;
+    color: @active;
+    border-bottom-color: @active;
+}
+
+QComboBox::drop-down,
+QComboBox::down-arrow {
+    width: 0;
+    height: 0;
+    border: 0;
+    image: none;
+}
+
+QComboBox QAbstractItemView {
+    background: @panel_alt;
+    color: @content;
+    border: 1px solid @structure;
+    selection-background-color: @input;
+    selection-color: @active;
+}
+
+QComboBox[role="ascii-select"] {
+    min-height: 25px;
+    max-height: 25px;
+    padding: 1px 20px 1px 5px;
+    background: @input;
+    color: @content;
+    border: 1px solid @structure;
+    selection-background-color: @input;
+    selection-color: @active;
+}
+
+QComboBox#inspector-mode-selector {
+    min-height: 32px;
+    max-height: 32px;
+}
+
+QComboBoxPrivateContainer {
+    background: @panel_alt;
+    border: 1px solid @structure;
+}
+
+QComboBox[role="ascii-select"]:hover,
+QComboBox[role="ascii-select"]:focus {
+    background: @panel_alt;
+    color: @active;
+    border-color: @active;
+}
+
+QComboBox[role="ascii-select"]::drop-down,
+QComboBox[role="ascii-select"]::down-arrow {
+    width: 0;
+    height: 0;
+    border: 0;
+    image: none;
+}
+
+QAbstractItemView[role="ascii-select-popup"] {
+    min-width: 160px;
+    padding: 2px;
+    background: @panel_alt;
+    color: @content;
+    border: 1px solid @structure;
+    outline: 0;
+}
+
+QAbstractItemView[role="ascii-select-popup"]::item {
+    min-height: 25px;
+    padding: 2px 7px;
+    border-bottom: 1px solid @structure;
+}
+
+QAbstractItemView[role="ascii-select-popup"]::item:hover,
+QAbstractItemView[role="ascii-select-popup"]::item:selected {
+    background: @input;
+    color: @active;
+    font-weight: 700;
+}
+
+QLabel[role="field-caret"] {
+    color: @secondary;
+}
+
+QLabel[role="shortcut-line"],
+QLabel[role="shortcut-primary"] {
+    min-height: 15px;
+    padding-left: 2px;
+}
+
+QLabel[role="shortcut-primary"],
+#preview-fit {
+    color: @active;
+}
+
+#preview-fit[preview="true"] {
+    color: @accent_hover;
+    font-weight: 700;
+}
+
+#editor-splitter::handle {
+    background: @background;
+}
+
+#preview-toolbar {
+    min-height: 25px;
+}
+
+QGraphicsView#raster-image-view {
+    qproperty-emptyColor: @secondary;
+    background: @background;
+    border: 0;
+}
+
+QGraphicsView#raster-image-view QWidget {
+    background: @background;
+}
+
+#inspector-empty-container,
+#inspector-editor-container {
+    background: transparent;
+}
+
+QLabel[role="empty-state"] {
+    font-size: 11px;
+}
+
+QScrollArea#inspector-scroll {
+    background: transparent;
+    border: 0;
+}
+
+QScrollArea#inspector-scroll QWidget {
+    background: transparent;
+}
+
+QLabel[role="ascii-section-title"] {
+    min-height: 19px;
+    color: @content;
+    font-weight: 700;
+}
+
+QWidget[role="ascii-parameter"] {
+    min-height: 24px;
+    max-height: 25px;
+}
+
+QLabel[role="parameter-label"] {
+    color: @secondary;
+    font-size: 11px;
+}
+
+QSlider[role="parameter-slider"] {
+    min-height: 17px;
+    background: transparent;
+}
+
+QSlider[role="parameter-slider"]::groove:horizontal {
+    height: 1px;
+    background: @structure;
+}
+
+/* Keep the track as a single thin editor-style rule; progress is carried by the handle. */
+QSlider[role="parameter-slider"]::sub-page:horizontal,
+QSlider[role="parameter-slider"]::add-page:horizontal {
+    height: 1px;
+    background: @structure;
+}
+
+QSlider[role="parameter-slider"]::handle:horizontal {
+    width: 7px;
+    height: 11px;
+    margin: -5px 0;
+    background: @active;
+    border: 0;
+}
+
+QSlider[role="parameter-slider"]:focus::handle:horizontal,
+QSlider[role="parameter-slider"]:hover::handle:horizontal {
+    background: @accent_hover;
+}
+
+QSpinBox[role="parameter-value"],
+QDoubleSpinBox[role="parameter-value"] {
+    min-height: 21px;
+    max-height: 21px;
+    padding: 0 3px;
+    background: @input;
+    color: @content;
+    border: 0;
+    border-bottom: 1px solid @structure;
+    selection-background-color: @structure_emphasis;
+}
+
+QSpinBox[role="parameter-value"]:focus,
+QDoubleSpinBox[role="parameter-value"]:focus {
+    color: @active;
+    border-bottom-color: @active;
+}
+
+QCheckBox[role="parameter-boolean"] {
+    min-height: 23px;
+    color: @secondary;
+    spacing: 6px;
+}
+
+QCheckBox[role="parameter-boolean"]::indicator {
+    width: 9px;
+    height: 9px;
+    background: @background;
+    border: 1px solid @structure;
+}
+
+QCheckBox[role="parameter-boolean"]::indicator:checked {
+    background: @active;
+    border-color: @active;
+}
+
+QLabel[role="inline-error"] {
+    color: @danger;
+    font-size: 11px;
+    min-height: 0;
+}
+
+QScrollBar:vertical {
+    width: 8px;
+    background: @background;
+    border: 0;
+}
+
+QScrollBar::handle:vertical {
+    min-height: 22px;
+    background: @structure;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    height: 0;
+    background: transparent;
+    border: 0;
+}
+
+#footer {
+    qproperty-panelBackgroundColor: @background;
+    /* The two content rows own the height; a fixed cap clips Undo/Redo. */
+    background: @background;
+}
+
+#footer-context {
+    color: @content;
+}
+
+#footer-shortcuts {
+    color: @secondary;
+    font-size: 11px;
+}
+
+
+QWidget[role="mode-row"],
+QWidget[role="technical-stack"],
+QScrollArea#kernel-scroll,
+QScrollArea#kernel-scroll QWidget,
+QScrollArea#zone-scroll,
+QScrollArea#zone-scroll QWidget {
+    background: transparent;
+    border: 0;
+}
+
+QWidget[role="kernel-editor-pane"],
+QWidget[role="kernel-parameter-controls"],
+QWidget[role="kernel-matrix-body"],
+QWidget[role="kernel-matrix"],
+#kernel-navigation-row,
+#zone-navigation-row {
+    background: transparent;
+}
+
+/* The nested matrix panel sits on the workspace background. Its title-clearing
+   band must use that same color or it appears as a black underline. */
+#kernel-matrix-panel {
+    qproperty-panelBackgroundColor: @background;
+    background: transparent;
+}
+
+QPushButton[role="mode-navigation"] {
+    min-height: 32px;
+    max-height: 32px;
+    padding: 2px 8px;
+    background: transparent;
+    color: @active;
+    border: 1px solid @structure;
+    font-weight: 700;
+}
+
+QPushButton[role="mode-navigation"]:hover,
+QPushButton[role="mode-navigation"]:focus {
+    background: @input;
+    color: @accent_hover;
+    border-color: @active;
+}
+
+QPushButton[role="mode-navigation"]:disabled {
+    color: @secondary;
+}
+
+QPushButton[role="mode-tab"] {
+    min-height: 27px;
+    max-height: 27px;
+    padding: 2px 3px;
+    background: @panel_alt;
+    color: @secondary;
+    border: 1px solid @structure;
+    font-weight: 700;
+}
+
+QPushButton[role="mode-tab"][active="true"] {
+    color: @active;
+    background: @input;
+    border-color: @active;
+}
+
+QPushButton[role="mode-tab"]:hover,
+QPushButton[role="mode-tab"]:focus,
+QPushButton[role="mode-tab"]:focus {
+    background: @input;
+    color: @accent_hover;
+    border-color: @accent_hover;
+}
+
+QPushButton[role="mode-tab"]:disabled {
+    color: @secondary;
+}
+
+QPushButton[role="kernel-size"] {
+    min-height: 22px;
+    max-height: 22px;
+    padding: 0 3px;
+    background: transparent;
+    color: @secondary;
+    border: 0;
+    font-weight: 700;
+}
+
+QPushButton[role="kernel-size"][active="true"] {
+    color: @active;
+}
+
+QPushButton[role="kernel-size"]:hover,
+QPushButton[role="kernel-size"]:focus {
+    background: @input;
+    color: @accent_hover;
+}
+
+QLineEdit[role="kernel-cell"] {
+    min-height: 22px;
+    max-height: 22px;
+    padding: 0 1px;
+    background: @input;
+    color: @content;
+    border: 0;
+    border-bottom: 1px solid @structure;
+    selection-background-color: @structure_emphasis;
+    outline: 0;
+}
+
+/* Match editor fields: selected cells use accent text, not a neon box. */
+QLineEdit[role="kernel-cell"][selected="true"],
+QLineEdit[role="kernel-cell"]:focus {
+    color: @active;
+    border-bottom-color: @structure;
+}
+
+QLineEdit[role="kernel-cell"][invalid="true"] {
+    color: @danger;
+    border-color: @danger;
+}
+
+QLabel[role="kernel-status"] {
+    min-height: 17px;
+    color: @active;
+    font-size: 11px;
+}
+
+QWidget[role="kernel-editor-pane"] QScrollBar:vertical {
+    width: 8px;
+}
+
+
+QDialog#save-gallery-dialog {
+    min-width: 360px;
+    background: @background;
+    color: @content;
+}
+
+QLineEdit[role="gallery-field"] {
+    min-height: 22px;
+    max-height: 22px;
+    padding: 0 3px;
+    background: @input;
+    color: @content;
+    border: 0;
+    border-bottom: 1px solid @structure;
+    selection-background-color: @structure_emphasis;
+}
+
+QLineEdit[role="gallery-field"]:focus {
+    color: @active;
+    border-bottom-color: @active;
+}
+
+QComboBox[role="gallery-format"] {
+    background: @input;
+}
+
+
+QWidget[role="zone-editor-pane"],
+QWidget[role="zone-scroll"],
+QWidget[role="zone-filter-controls"],
+QWidget[role="panel-help"] {
+    background: transparent;
+}
+
+QLabel[role="panel-help"] {
+    min-height: 18px;
+    color: @secondary;
+    font-size: 10px;
+}
+
+QPushButton[role="zone-size"] {
+    min-height: 22px;
+    max-height: 22px;
+    padding: 0 2px;
+    background: transparent;
+    color: @secondary;
+    border: 0;
+    font-weight: 700;
+}
+
+QPushButton[role="zone-size"][active="true"] {
+    color: @active;
+}
+
+QPushButton[role="zone-size"]:hover,
+QPushButton[role="zone-size"]:focus {
+    background: @input;
+    color: @accent_hover;
+}
+
+QSpinBox#custom-grid-size {
+    min-height: 21px;
+    max-height: 21px;
+    padding: 0 3px;
+    background: @input;
+    color: @content;
+    border: 0;
+    border-bottom: 1px solid @structure;
+}
+
+QSpinBox#custom-grid-size:focus {
+    color: @active;
+    border-bottom-color: @active;
+}
+
+QLabel[role="zone-status"] {
+    min-height: 18px;
+    color: @active;
+    font-size: 11px;
+}
+
+
+QWidget[role="gallery-page"],
+QWidget[role="gallery-toolbar"],
+QWidget[role="gallery-filters"],
+QWidget[role="gallery-info"] {
+    background: transparent;
+}
+
+QScrollArea#gallery-detail-scroll,
+QWidget[role="gallery-detail-viewport"],
+QWidget[role="gallery-detail-content"] {
+    background: transparent;
+    border: 0;
+}
+
+QLabel[role="gallery-title"] {
+    min-height: 20px;
+    color: @active;
+    font-weight: 700;
+}
+
+QLabel[role="gallery-meta-label"] {
+    color: @secondary;
+    font-size: 10px;
+}
+
+QLabel[role="gallery-meta-value"] {
+    color: @content;
+    font-size: 11px;
+}
+
+QLabel[role="gallery-info"] {
+    color: @secondary;
+    font-size: 10px;
+}
+
+QTableWidget#gallery-table {
+    background: @background;
+    color: @content;
+    border: 0;
+    gridline-color: @structure;
+    selection-background-color: @input;
+    selection-color: @active;
+    outline: 0;
+}
+
+QTableWidget#gallery-table QHeaderView::section {
+    min-height: 21px;
+    padding: 0 3px;
+    background: @background;
+    color: @secondary;
+    border: 0;
+    border-bottom: 1px solid @structure;
+    font-weight: 700;
+}
+
+QTableWidget#gallery-table::item {
+    padding: 1px 3px;
+    border: 0;
+}
+
+QTableWidget#gallery-table::item:selected {
+    color: @active;
+    background: @input;
+}
+
+QGraphicsView#gallery-preview {
+    background: @background;
+    border: 0;
+}
+
+QComboBox[role="gallery-selector"] {
+    background: @input;
+}
+/* Docs page: indexed guide, plain text, no decorative card chrome. */
+#docs-page {
+    background: @background;
+}
+
+#docs-toc-panel,
+#docs-content-panel {
+    qproperty-panelBackgroundColor: @background;
+    background: @background;
+}
+
+QScrollArea#docs-toc-scroll,
+QScrollArea#docs-content-scroll {
+    background: transparent;
+    border: 0;
+}
+
+QScrollArea#docs-toc-scroll QWidget,
+QScrollArea#docs-content-scroll QWidget {
+    background: transparent;
+}
+
+QPushButton[role="docs-topic"],
+QPushButton[role="docs-back"] {
+    min-height: 23px;
+    max-height: 23px;
+    padding: 0 4px;
+    background: transparent;
+    color: @secondary;
+    border: 0;
+    text-align: left;
+}
+
+QPushButton[role="docs-topic"][active="true"] {
+    color: @active;
+    font-weight: 700;
+}
+
+QPushButton[role="docs-topic"]:hover,
+QPushButton[role="docs-topic"]:focus,
+QPushButton[role="docs-back"]:hover,
+QPushButton[role="docs-back"]:focus {
+    background: @input;
+    color: @accent_hover;
+}
+
+QLabel[role="docs-subtitle"] {
+    color: @secondary;
+    padding-bottom: 4px;
+}
+
+QLabel[role="docs-heading"] {
+    color: @active;
+    font-weight: 700;
+}
+
+QLabel[role="docs-body"],
+QLabel[role="docs-steps"] {
+    color: @content;
+    padding-left: 2px;
+}
+
+QLabel[role="docs-note"] {
+    color: @accent;
+    background: @panel_alt;
+    border-left: 2px solid @accent;
+    padding: 5px;
+}
+
+QLabel[role="docs-matrix"] {
+    color: @content;
+    background: @input;
+    border: 1px solid @structure;
+    padding: 7px;
+}
+
+QLabel[role="docs-image"] {
+    background: @input;
+    border: 1px solid @structure;
+    padding: 2px;
+}
+
+QLabel[role="docs-caption"] {
+    color: @secondary;
+}
+
+QLabel[role="docs-end"] {
+    color: @secondary;
+    padding-top: 5px;
+}
+
+/* Settings uses the same technical panels and semantic field roles. */
+#settings-page {
+    background: @background;
+}
+
+#settings-index-panel,
+#settings-content-panel {
+    qproperty-panelBackgroundColor: @background;
+    background: @background;
+}
+
+#settings-page QScrollArea,
+#settings-page QScrollArea QWidget,
+QWidget[role="settings-page-body"],
+QWidget[role="settings-form"],
+QWidget[role="settings-actions"] {
+    background: transparent;
+    border: 0;
+}
+
+QLabel[role="settings-help"] {
+    color: @secondary;
+    font-size: 10px;
+    min-height: 20px;
+    padding: 2px 0 5px 2px;
+}
+
+QLabel[role="settings-warning"] {
+    color: @accent;
+    border-left: 2px solid @accent;
+    padding: 5px;
+}
+
+QPushButton[role="ascii-checkbox"] {
+    min-height: 25px;
+    padding: 0 4px;
+    color: @secondary;
+    background: transparent;
+    spacing: 0;
+    border: 0;
+    text-align: left;
+    font-weight: 700;
+}
+
+QPushButton[role="ascii-checkbox"]:checked {
+    color: @active;
+}
+
+QPushButton[role="ascii-checkbox"]:hover,
+QPushButton[role="ascii-checkbox"]:focus {
+    color: @accent_hover;
+    background: @input;
+}
+
+QPushButton[role="ascii-checkbox"]:disabled {
+    color: @secondary;
+}
+
+QSpinBox[role="settings-dimension"] {
+    min-height: 23px;
+    max-height: 23px;
+    padding: 0 3px;
+    background: @input;
+    color: @content;
+    border: 1px solid @structure;
+    selection-background-color: @structure_emphasis;
+}
+
+QSpinBox[role="settings-dimension"]:focus {
+    color: @active;
+    border-color: @active;
+}
+
+QWidget[role="settings-dimension-row"] {
+    background: transparent;
+}
+
+QPushButton[role="ascii-step"] {
+    min-width: 32px;
+    max-width: 32px;
+    min-height: 23px;
+    max-height: 23px;
+    padding: 0;
+    background: transparent;
+    color: @secondary;
+    border: 1px solid @structure;
+    font-weight: 700;
+}
+
+QPushButton[role="ascii-step"]:hover,
+QPushButton[role="ascii-step"]:focus {
+    background: @input;
+    color: @accent_hover;
+    border-color: @active;
+}
+
+QDialog#settings-confirmation-dialog {
+    min-width: 470px;
+    background: @background;
+    color: @content;
+}
+
+QPushButton[role="settings-category"] {
+    min-height: 23px;
+    max-height: 23px;
+    padding: 0 4px;
+    background: transparent;
+    color: @secondary;
+    border: 0;
+    text-align: left;
+}
+
+QPushButton[role="settings-category"][active="true"] {
+    color: @active;
+    font-weight: 700;
+}
+
+QPushButton[role="settings-category"]:hover,
+QPushButton[role="settings-category"]:focus {
+    background: @input;
+    color: @accent_hover;
+}
+

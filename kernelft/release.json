@@ -1,0 +1,6 @@
+{
+  "repository": "nguille0307/kernelft",
+  "distribution": "manual",
+  "updates_url": "https://github.com/nguille0307/kernelft/releases/latest",
+  "asset_name_template": "KernelFT-{version}-windows-x64-setup.exe"
+}

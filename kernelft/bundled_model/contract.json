@@ -1,0 +1,53 @@
+{
+  "format_version": 1,
+  "profile": "neural_edge",
+  "model_id": "kernelft-neural-edge-union-512",
+  "version": "2.0.0",
+  "model_sha256": "d2e5ec50d2d79ecfecf8efd4c83bb84791e76a0b24139d58641dfc8397efda26",
+  "parameters": 5078276,
+  "input_name": "input_rgb_guidance",
+  "output_name": "edge_probability",
+  "input_channels": [
+    "R",
+    "G",
+    "B",
+    "sobel_rgb",
+    "scharr_rgb",
+    "laplacian_rgb"
+  ],
+  "color": "RGB",
+  "layout": "NCHW",
+  "range": [
+    0.0,
+    1.0
+  ],
+  "stride": 8,
+  "training_patch": 512,
+  "recommended_tile": 512,
+  "overlap": 128,
+  "preprocessing_id": "neural-edge-specialists-guidance-v2",
+  "postprocessing_id": "neural-edge-binary-rgb-v1",
+  "support_threshold": 0.0,
+  "defaults": {
+    "detail": 0.5,
+    "threshold": 0.85,
+    "width": 1
+  },
+  "presets": {
+    "structural": [
+      0.9,
+      0.5
+    ],
+    "balanced": [
+      0.85,
+      0.5
+    ],
+    "texture": [
+      0.7,
+      0.5
+    ]
+  },
+  "license_scope": "private-noncommercial-research",
+  "training_manifest_sha256": "ab41ebc1759a6f15c7d526502bdb287e347273c63e6b5404d571a44fd3abff49",
+  "source_checkpoint_sha256": "a7716828b8e540c71827dea68f6a1af97b282dab5b40e74b272467ba85013a66"
+}
