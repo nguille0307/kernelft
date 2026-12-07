@@ -181,5 +181,5 @@ more detail (in spanish): [architecture](docs/ARQUITECTURA-1.5.md) and
 
 ---
 
-made by **Nelson Guillermo Sánchez** · Santo Domingo, Dominican Republic ·
+made by **Nelson Guillermo Sánchez** · IA dev ·
 [github.com/nguille0307](https://github.com/nguille0307)
