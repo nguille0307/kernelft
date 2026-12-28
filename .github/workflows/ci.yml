@@ -50,7 +50,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r packaging/requirements-windows.txt
-          python -m pip install pytest pytest-mock
+          python -m pip install pytest pytest-mock Pillow hypothesis
           python -m pip install --no-deps -e .
       - name: Run tests
         # The 5 GB Qwen planner is never committed; its tests must skip cleanly.
