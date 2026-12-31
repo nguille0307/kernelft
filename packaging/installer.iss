@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "1.6.0"
+  #define AppVersion "1.7.0"
 #endif
 #ifndef SliceSize
   ; Production parts; tests pass /DSliceSize=<bytes> to exercise multi-part setups quickly.
@@ -82,8 +82,8 @@ english.CompMain=KernelFT: editor, filters, zones, kernels, Gallery and guide
 spanish.CompMain=KernelFT: editor, filtros, zonas, kernels, Galería y guía
 english.CompAI=Local AI models (run on your CPU, offline)
 spanish.CompAI=Modelos de IA locales (se ejecutan en tu CPU, sin conexión)
-english.CompEdge=Neural Edge Union 512 — learned colored edges
-spanish.CompEdge=Neural Edge Unión 512 — bordes de color aprendidos
+english.CompEdge=Neural Edge (PiDi-Edge Small) — learned colored edges
+spanish.CompEdge=Neural Edge (PiDi-Edge Small) — bordes de color aprendidos
 english.CompRecon=Neural Reconstruction — InstructIR + BGE, restoration from text
 spanish.CompRecon=Neural Reconstruction — InstructIR + BGE, restauración desde texto
 english.CompPlanner=Qwen3-8B planner — splits compound requests (needs ~5 GB and plenty of RAM)

@@ -1,4 +1,4 @@
-# KernelFT 1.6.0: arquitectura, servicios y relaciones
+# KernelFT 1.7.0: arquitectura, servicios y relaciones
 
 Versión del 19 de octubre de 2026. Este documento explica el producto publicado y sus
 decisiones. La [referencia completa de funciones](REFERENCIA-FUNCIONES-1.5.md) complementa
@@ -138,7 +138,7 @@ de dependencias. La composición y las relaciones se mantienen inspeccionables.
 - `resource_budget.py`: presupuesto de hilos nativos/inferencia para evitar paralelismo excesivo.
 - `inference_stop.py`: evento de cancelación y opciones ONNX para solicitar terminación.
 - `bundled_model.py`: siembra el modelo Neural Edge incluido/verificado y configura el primer arranque.
-- `neural_edge.py` (1.6): admite dos contratos de preprocesado — `rgb-guidance-v1` (modelo 1.x, normalización por percentil) y `specialists-guidance-v2` (Unión 512, normalización fija) — y tablas de interpretación por modelo. El runtime recuerda el contrato resuelto en el worker para que la UI no calcule hashes. Contratos, grafo ONNX, instalación direccionada por hash, preparación de
+- `neural_edge.py` (1.7): admite tres contratos de preprocesado — `pidi-edge-rgb-v1` (modelo incluido, PiDi-Edge: solo RGB, sin guías), `specialists-guidance-v2` (Unión 512 de 1.6) y `rgb-guidance-v1` (1.4-1.5); los dos últimos se conservan para reproducir historiales antiguos. `INPUT_CHANNELS` fija los canales de cada uno — y tablas de interpretación por modelo. El runtime recuerda el contrato resuelto en el worker para que la UI no calcule hashes. Contratos, grafo ONNX, instalación direccionada por hash, preparación de
   sesiones, inferencia por mosaicos y composición RGB. Reutiliza probabilidades cuando cambian
   Structural/Balanced/Texture; la composición final depende de los parámetros.
 - `instructir_wordpiece.py`: tokenización BERT WordPiece local, con tokens especiales incluidos

@@ -78,7 +78,7 @@ def self_test(output_name: str) -> int:
                 app.processEvents()
             from kernelft.ui.qt.views.updates_dialog import UpdatesDialog
             dialog = UpdatesDialog(window)
-            if set(dialog.version_buttons) != {'1.1.0', '1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.6.0'}:
+            if set(dialog.version_buttons) != {'1.1.0', '1.2.0', '1.3.0', '1.4.0', '1.5.0', '1.6.0', '1.7.0'}:
                 raise RuntimeError('Versioned changelog is incomplete')
             if __version__ not in dialog.notes.toPlainText():
                 raise RuntimeError('Current release notes are not selected')

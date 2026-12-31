@@ -140,7 +140,7 @@ def test_docs_reference_is_collapsed_and_topics_open_in_windows():
     application.processEvents()
     assert first.isVisible() and second.isVisible() and not first.isModal()
     assert first.findChild(QLabel, "docs-block-neural-edge-0") is not None
-    assert "Union 512" in " ".join(label.text() for label in first.findChildren(QLabel))
+    assert "PiDi-Edge" in " ".join(label.text() for label in first.findChildren(QLabel))
     first.close()
     second.close()
     view.close()

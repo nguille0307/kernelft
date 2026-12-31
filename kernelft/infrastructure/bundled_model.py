@@ -7,9 +7,10 @@ from .neural_edge import NeuralEdgeModelContract
 # Absent after an installation without the Neural Edge component.
 BUNDLED_DIR = Path(__file__).parents[1] / 'bundled_model'
 
-# Bundled models shipped by earlier releases (KernelFT 1.4-1.5: kernelft-neural-edge-small v1).
+# Bundled models shipped by earlier releases.
 PREVIOUS_BUNDLED = frozenset({
-    'cd1bad739aab75393745b928e4d2cb648961d58b7f184dc5d43d7c8b25ad0722',
+    'cd1bad739aab75393745b928e4d2cb648961d58b7f184dc5d43d7c8b25ad0722',  # 1.4-1.5: ResU-Net v1
+    'd2e5ec50d2d79ecfecf8efd4c83bb84791e76a0b24139d58641dfc8397efda26',  # 1.6: ResU-Net Union 512
 })
 
 

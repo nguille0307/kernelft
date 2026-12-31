@@ -4,9 +4,8 @@ uh, this is kernelft, a desktop app that i've been working on for a few months. 
 image processing app + CNN. it's a fun and experimental app, not meant for serious work or
 whatever.
 
-if you are curious about the neural-edge section, i'd recommend you check back in a few
-days (or not): i'll upload another repo with a standalone desktop app about this
-architecture in particular.
+if you are curious about the neural-edge section, the model has its own repo:
+[pidi-edge](https://github.com/nguille0307/pidi-edge).
 
 ## app & decisions
 
@@ -40,30 +39,31 @@ exactly the same.
 
 ![neural edge](docs/screenshots/neural-edge.png)
 
-classic edge filters turn a photo into a mess of texture. neural edge is my own ResU-Net
-(5.08M parameters) that gets the image plus sobel/scharr/laplacian guides and decides
-which gradients are real edges. one inference gives you 3 interpretations (structural,
+classic edge filters turn a photo into a mess of texture. neural edge runs **PiDi-Edge
+Small**, a tiny network (189K parameters, 0.8 MB) that looks at the RGB image and decides
+which pixels are real edges. one inference gives you 3 interpretations (structural,
 balanced, texture) without running the network again.
 
-you can also see its weak spot in the screenshot: on noisy grass it still draws some
-texture. that's a real limitation, i'm not hiding it.
+the model comes from my other repo, [pidi-edge](https://github.com/nguille0307/pidi-edge):
+the architecture is PiDiNet's, the training is mine
+([paper](https://doi.org/10.5281/zenodo.25703664)). you can also
+[try it in the browser](https://huggingface.co/spaces/guille0307/pidi-edge).
 
-**is it a fine-tuning? yes.** fine-tuning means you keep training a model that already
-learned something, instead of starting from random weights. that's what happened here:
+**why i replaced my own model.** until 1.6 this section ran union 512, my ResU-Net (5.08M
+parameters, a full fine-tuning of my v1 with sobel/scharr/laplacian guides). on the same
+40 photos, inside the app's own pipeline:
 
-1. **v1 was trained from scratch** (random weights, LR 2e-4) on the edge task.
-2. **union 512 starts from the v1 weights** and keeps training on the same task, with
-   512×512 crops, a 4× lower learning rate (5e-5, AdamW) and only 10 epochs (1,510
-   updates). all the layers stay trainable, so it's a *full* fine-tuning, not a frozen
-   backbone with a new head.
+| | union 512 | PiDi-Edge Small |
+|---|---|---|
+| F1, balanced | 0.718 | **0.802** (better on all 40 photos) |
+| 1280×720 photo, 6-core laptop CPU | 9.0 s | **1.2 s** |
+| peak memory | 660 MB | **376 MB** |
+| model file | 20.4 MB | **0.8 MB** |
 
-i tested the guides one by one (sobel only, scharr only, all three, RGB only) at 512 px,
-and they all ended up within 0.6 F1 points of each other. the real gain came from the
-**resolution**, not from the guide. the scharr-only model also read asphalt as edges, so
-the app ships the combined one. inside the app's own pipeline, on the same images, union
-512 beats v1 by **+2.7 to +5.8 F1 points**, with 95% confidence intervals above zero on
-validation (40 images) and test (50 images). all the numbers, and what they do and don't
-prove, are in the [model card](docs/NEURAL-EDGE-MODEL.md).
+the old one filled grass, hair and wood with texture. the new one draws clean contours,
+but it isn't magic: it misses more faint edges, mostly on small photos, so there i'd use
+texture. all the numbers, and what they do and don't prove, are in the
+[model card](docs/NEURAL-EDGE-MODEL.md).
 
 the app also checks every model before running it: each one ships with a `contract.json`
 (input/output names, preprocessing, SHA-256). if the file is corrupted or swapped, it fails
@@ -96,6 +96,8 @@ next to your work), and only the page you open gets built: **14 ms**.
 - **scharr alone wasn't enough.** i expected the scharr-guided model to win. at 512 px it
   tied with the others and read fine texture like asphalt as edges. so i stopped chasing
   the "best filter" and went with the combined model.
+- **a bigger model wasn't better.** that combined ResU-Net had 27 times more parameters
+  than the network that replaced it in 1.7, and lost on accuracy, speed and memory.
 - **per-image normalization.** the first guides were normalized with each image's own
   statistics, so the same edge could look different depending on the rest of the photo.
   v2 uses a fixed scale, the same for every image.
@@ -121,7 +123,7 @@ next to your work), and only the page you open gets built: **14 ms**.
 | RAM | the planner (optional) needs a lot of it; the rest is light |
 | From source | Python 3.11+ |
 
-neural edge takes around 13 s on a 1280×720 photo, depending on your CPU.
+neural edge takes around 1 s on a 1280×720 photo, depending on your CPU.
 
 ## run it
 
@@ -164,7 +166,7 @@ more detail (in spanish): [architecture](docs/ARQUITECTURA-1.5.md) and
 
 ## quality
 
-- **557 tests**: history and undo/redo, gallery, model contracts, and the Qt pages driven
+- **565 tests**: history and undo/redo, gallery, model contracts, and the Qt pages driven
   without a screen.
 - **security review for 1.6**: input fuzzing (300,012 cases, 0 failures), the loader A/B
   mentioned above, and limits on image size and file paths.
@@ -175,7 +177,7 @@ more detail (in spanish): [architecture](docs/ARQUITECTURA-1.5.md) and
 
 - Windows x64 only, and the installer isn't code-signed yet.
 - neural edge is for non-commercial research (because of the training data licences), and
-  it still draws texture on busy scenes.
+  it can miss faint edges, mostly on small photos.
 - neural reconstruction is experimental: it can misread free-text requests, and i'm not
   claiming it beats anything.
 

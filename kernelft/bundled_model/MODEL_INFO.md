@@ -1,16 +1,16 @@
 # Bundled Neural Edge model
 
-Model: kernelft-neural-edge-union-512, version 2.0.0 (Neural Edge v9 "Unión").
+Model: pidi-edge-small-biped, version 1.0.0 (PiDi-Edge Small, BIPED recipe, seed 0).
+Source: https://github.com/nguille0307/pidi-edge
 
-SHA-256: d2e5ec50d2d79ecfecf8efd4c83bb84791e76a0b24139d58641dfc8397efda26
+SHA-256: 169fc3a1e0fbd2ac4dd8bda5867b16874e422e6a0ea81c03bdbff284601f9055
 
-Input: RGB + Sobel + Scharr + Laplacian guides (contract neural-edge-specialists-guidance-v2,
-fixed unit-step normalization). ResU-Net (32/64/128/256), 5,078,276 parameters, trained on
-512 px crops for 10 epochs (FP32) and tiled at 512 px with 128 px overlap.
+Input: RGB in [0, 1] (contract pidi-edge-rgb-v1). PiDiNet-Small architecture with its
+pixel-difference convolutions folded into plain ones, 189,043 parameters, tiled at 512 px
+with 128 px overlap.
 
-Validation (40 human BIPED images, 2 px boundary F1): raw 0.740, refined 0.706.
-Frozen diagnostic test (50 human images, previously used): raw 0.769, refined 0.738.
-Interpretations (refined): Structural t=0.90, Balanced t=0.85, Texture t=0.70.
+Validation through KernelFT (40 human BIPEDv2 images, 2 px boundary F1, thin lines): 0.802.
+Interpretations: Structural t=0.70, Balanced t=0.60, Texture t=0.40.
 
 Artifact license scope: private-noncommercial-research
 

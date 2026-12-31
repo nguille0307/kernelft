@@ -15,7 +15,7 @@ PUBLISHED_TOOLS = {
     "reconstruction_phase0_execute.py", "reconstruction_phase0_planner.py",
     "reconstruction_qwen_smoke.py", "reconstruction_qwen_qt_smoke.py",
     "scharr_candidate.py", "scharr_reference.py", "neural_edge_refinement_study.py",
-    "neural_reconstruction_gain_preview.py",
+    "neural_reconstruction_gain_preview.py", "export_pidi_edge_model.py",
 }
 
 

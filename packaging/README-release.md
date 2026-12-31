@@ -1,4 +1,4 @@
-# KernelFT 1.6.0 — Windows x64
+# KernelFT 1.7.0 — Windows x64
 
 Para Windows 10 (1809 o posterior)/11 de 64 bits. No requiere instalar Python,
 Qt, OpenCV ni ONNX por separado. ARM64 nativo y Windows de 32 bits no están incluidos.
@@ -6,7 +6,7 @@ Qt, OpenCV ni ONNX por separado. ARM64 nativo y Windows de 32 bits no están inc
 ## Descargar e instalar
 
 1. Descarga el setup `.exe` y todos sus archivos `-1.bin`, `-2.bin`, etc. en una misma carpeta.
-2. Verifica `SHA256SUMS-1.6.0.txt`; no renombres las partes ni ejecutes un conjunto incompleto.
+2. Verifica `SHA256SUMS-1.7.0.txt`; no renombres las partes ni ejecutes un conjunto incompleto.
 3. Ejecuta Setup, elige la carpeta y el tipo de instalación y, si quieres, el acceso directo.
 
 Tipos: **Recomendada** (editor + Neural Edge + Neural Reconstruction, por defecto), **Completa**

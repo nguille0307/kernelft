@@ -6,8 +6,8 @@
   },
   {
     "file": ".github/workflows/ci.yml",
-    "bytes": 2063,
-    "sha256": "b927dee7f9f35e0d48b6f8a58634b21b69e99a8962d537457504b121fd5475ef"
+    "bytes": 2081,
+    "sha256": "0ce397cee1c914b6b2dc616382b06aee85d0eaffdb98cb7a1b584887121e7504"
   },
   {
     "file": ".gitignore",
@@ -16,8 +16,8 @@
   },
   {
     "file": "README.md",
-    "bytes": 8437,
-    "sha256": "7f16d64ee195d94485e21ccbc4ddc4b0d082634fc1f6283282e15a4837a72f4c"
+    "bytes": 8299,
+    "sha256": "2af09b8aef884a0ffe344d4f0b0eb1c7086e5085782200d0a16c8e4b88b7f4d7"
   },
   {
     "file": "app.py",
@@ -26,23 +26,23 @@
   },
   {
     "file": "docs/ARQUITECTURA-1.5.md",
-    "bytes": 26693,
-    "sha256": "9002a95bdd723e97f85971db39515cffb268c12adc4091656bad6c1f5d012c01"
+    "bytes": 26833,
+    "sha256": "3322313768e3b163abd15f463cf472d8076ef09a886a23a8500203e3b1947549"
   },
   {
     "file": "docs/INSTALL.md",
-    "bytes": 5379,
-    "sha256": "6e39ecf84fcee8a270f3801ecb76ec666f8b356fb9104a55112b6b8669bb7013"
+    "bytes": 5412,
+    "sha256": "88f2c3d8bfc19eee55e3e46c05c9751491c50a722dccae8574b0b8356e679739"
   },
   {
     "file": "docs/NEURAL-EDGE-MODEL.md",
-    "bytes": 6251,
-    "sha256": "67490722f2bd9460625d5daca7cb8353628360805a93498cbc74cda6ba982b0a"
+    "bytes": 5858,
+    "sha256": "5cad3465b67ced6b775120820ee65264b07947d975f02a3a7a452a9626cfa1f3"
   },
   {
     "file": "docs/REFERENCIA-FUNCIONES-1.5.md",
-    "bytes": 695876,
-    "sha256": "ef17daa4d1bf4ea7010e54321f459d4cfcbea1d477e9f46591a6dee587ba9205"
+    "bytes": 700486,
+    "sha256": "e1772c9df47d489ba228e7ab5f79c667c8b8fba7b08bb6d96c97ebf539d3ab24"
   },
   {
     "file": "docs/RELEASE-1.5.md",
@@ -56,33 +56,33 @@
   },
   {
     "file": "docs/screenshots/docs.png",
-    "bytes": 110365,
-    "sha256": "4b344c15df0bdd7431159da94c4402a9d9f8b137f054266ceb8efe7c1457e49b"
+    "bytes": 110165,
+    "sha256": "be2cf4f2099282db045cf46bfe244004166cf4d9a8e0107a20ee18944df23222"
   },
   {
     "file": "docs/screenshots/editor.png",
-    "bytes": 654217,
-    "sha256": "163242c5fb1ac9efbfa87eda13c0316c830671e41eafc292682ff9c1d8e46d68"
+    "bytes": 654032,
+    "sha256": "111580099a008a56c0dd4fcb817555b97a8202d65f5e92e430419a965d59bf79"
   },
   {
     "file": "docs/screenshots/gallery.png",
-    "bytes": 156672,
-    "sha256": "9f3fef68bcc457d337b73670d3de2bbf447825ad9a296d77831e20bccc64fb12"
+    "bytes": 156491,
+    "sha256": "f4df0c2e8f761f94bf3f6d94d333422ac093205f45dc76c23b5d356e48c91ccb"
   },
   {
     "file": "docs/screenshots/neural-edge.png",
-    "bytes": 199923,
-    "sha256": "9a243c91e6d6972d9266e3a79c2d8ed0772bc52677e87eeab2c25a9b7487eb45"
+    "bytes": 96294,
+    "sha256": "9a6d58684f3f6cb82c86f8474378c5d5169245fa524a2c5258a330ccf3392ec2"
   },
   {
     "file": "kernelft/CHANGELOG.md",
-    "bytes": 9230,
-    "sha256": "46f54be850448b6fc4cc4d4212d09c20b8ede12953bfd1cfdfb06e2a8d00b709"
+    "bytes": 10618,
+    "sha256": "74243c9efcac8d1c56a0ac4f7ca4a754efeaf98fdec7bc3527e2319fa9a19427"
   },
   {
     "file": "kernelft/__init__.py",
     "bytes": 317,
-    "sha256": "83de0d2cb98506cd84317e5a1662835e7dde5bcbc30cb91814c56e95e42fec1a"
+    "sha256": "b748baf0a3956ff6e3bad8a109947b475378e2abe2bf98c9b06661629b48d261"
   },
   {
     "file": "kernelft/application/__init__.py",
@@ -181,18 +181,18 @@
   },
   {
     "file": "kernelft/bundled_model/MODEL_INFO.md",
-    "bytes": 1062,
-    "sha256": "7b9e021d3295361f1e66d4af0f58cbdcf285823eed0e2903bf3c28b54a942062"
+    "bytes": 970,
+    "sha256": "a4fd4cce0ffcc2d102d0fd960c12d20ca96a5c6a5081f1b5fc9fe2cbf053ea39"
   },
   {
     "file": "kernelft/bundled_model/contract.json",
-    "bytes": 1204,
-    "sha256": "4e91892b1962212e87955d027f7e1c69ca66dc801963634c9cfd0c9fbf3c74d0"
+    "bytes": 1108,
+    "sha256": "a58ec6cb4bf41673ad7233246f39d39d34f133be8a4f13adca54b62ffafd1683"
   },
   {
     "file": "kernelft/bundled_model/model.onnx",
-    "bytes": 20415406,
-    "sha256": "d2e5ec50d2d79ecfecf8efd4c83bb84791e76a0b24139d58641dfc8397efda26"
+    "bytes": 791322,
+    "sha256": "169fc3a1e0fbd2ac4dd8bda5867b16874e422e6a0ea81c03bdbff284601f9055"
   },
   {
     "file": "kernelft/bundled_planner/LICENSE-LLVM-OpenMP",
@@ -286,8 +286,8 @@
   },
   {
     "file": "kernelft/infrastructure/bundled_model.py",
-    "bytes": 1909,
-    "sha256": "9ad0f299569789f66a99a40cae8c1141a6a7e79d9828b59b1545691dae2db3e3"
+    "bytes": 1982,
+    "sha256": "3ec43bea4cb2ea3be3060175d84818c06cd5e166456c3a6f476ad050ce904fbf"
   },
   {
     "file": "kernelft/infrastructure/files.py",
@@ -321,8 +321,8 @@
   },
   {
     "file": "kernelft/infrastructure/neural_edge.py",
-    "bytes": 36190,
-    "sha256": "bb23934461f18fb78b3bc22b569510bc80a9141136d6f883d78595b4e7220d88"
+    "bytes": 37489,
+    "sha256": "3f5fc8577f98a2020ce071298d3a4fecd798d2f64f41a6ae8929ab5e054e5241"
   },
   {
     "file": "kernelft/infrastructure/paths.py",
@@ -341,8 +341,8 @@
   },
   {
     "file": "kernelft/infrastructure/release_diagnostics.py",
-    "bytes": 6393,
-    "sha256": "9d56c39c675ed5bdac1a47817600c457ac746124534e8709d5bbb182f10c7907"
+    "bytes": 6402,
+    "sha256": "68f50f5fff41a4140ff9dcfdb8cbd2be672e4a73356227665b6680235b807514"
   },
   {
     "file": "kernelft/infrastructure/resource_budget.py",
@@ -451,8 +451,8 @@
   },
   {
     "file": "kernelft/ui/documentation.py",
-    "bytes": 44297,
-    "sha256": "22143afc4167ac765bee8c5cf30edddc75c26754ce70ec9ebfdb9b0ac767177e"
+    "bytes": 44101,
+    "sha256": "1210b4da2c81c31d5b06800a13ad515b0e723ff6673481817344c6bc1a90db41"
   },
   {
     "file": "kernelft/ui/editor_logic.py",
@@ -636,8 +636,8 @@
   },
   {
     "file": "kernelft/ui/qt/views/neural_edge_view.py",
-    "bytes": 17850,
-    "sha256": "56f8400d9dcfe92b69edaaf75b385b81e0886871f6f1cec246edbcbe7c4f9554"
+    "bytes": 17842,
+    "sha256": "cc4806e9e5f23cdf9ae14d8131d9c5b752a11f0c52796521c8ce3298fb6ad66e"
   },
   {
     "file": "kernelft/ui/qt/views/reconstruction_view.py",
@@ -702,7 +702,7 @@
   {
     "file": "packaging/README-release.md",
     "bytes": 5819,
-    "sha256": "038d09f070409b7a9e852906332e9ffb734705f4e5b12e9ccc8464e1d07ebaed"
+    "sha256": "297718905d00f1ea8892d5d1b37ba7ce85ad7af164244f59bf097a9f88d34f72"
   },
   {
     "file": "packaging/THIRD_PARTY/PYINSTALLER-COPYING.txt",
@@ -951,13 +951,13 @@
   },
   {
     "file": "packaging/installer-info.txt",
-    "bytes": 1521,
-    "sha256": "2a13652b0ba96b91bc99dcdc085d50ba06f0c85475e1a282b2ad3da5adb67ea2"
+    "bytes": 1519,
+    "sha256": "7b59cbab1c8a7dd1c1e1302bd359a53820bdaf9b40ac51855c1c9f57c53b62f1"
   },
   {
     "file": "packaging/installer.iss",
-    "bytes": 7333,
-    "sha256": "e51c4aedd6c6a31057d0961aeb54e44a9df477b9092b0396323be342463ffc63"
+    "bytes": 7348,
+    "sha256": "a8098528eee84dfce1f8abf141501841c0becc1a4c6448410b8568c09ac026ad"
   },
   {
     "file": "packaging/kernel.spec",
@@ -987,12 +987,12 @@
   {
     "file": "packaging/windows-version.txt",
     "bytes": 540,
-    "sha256": "fa86e479934d7e573569d535f8027e22b21530a59e7087e6d32652c764568f31"
+    "sha256": "095faf12443744505a4cfb22c828ee538da748b123cff153a68034e2f5b4310f"
   },
   {
     "file": "pyproject.toml",
     "bytes": 1374,
-    "sha256": "dd29b665e79cef0f2ef218e5cdc9b166602db0efdf4db4fa147fc43752740cac"
+    "sha256": "f71d6e0e43f2c3da535b47d4c9012f92481aa919dd5ac86969a95ae6fafbcf3e"
   },
   {
     "file": "requirements-dev.txt",
@@ -1060,14 +1060,14 @@
     "sha256": "bfd58f4c0d0b09d95cff6935e62a29dd249a1af0bd5675437305d9dccafeb452"
   },
   {
+    "file": "tests/test_neural_edge_bundled.py",
+    "bytes": 8542,
+    "sha256": "9140a9d48749e3276fb1f0d8d9d58787126e1c1bbb52a908c9b71a7755debb19"
+  },
+  {
     "file": "tests/test_neural_edge_refinement_study.py",
     "bytes": 1081,
     "sha256": "8f28e244e28e74159646fd68e43f313b7ea58c53465f95309a84ed486b78f611"
-  },
-  {
-    "file": "tests/test_neural_edge_union.py",
-    "bytes": 5890,
-    "sha256": "1dfe29527cfabda37dc47e8aa7e4f9002a7945bcfcd975d03924fe40e8b82c5f"
   },
   {
     "file": "tests/test_preview_cache.py",
@@ -1097,7 +1097,7 @@
   {
     "file": "tests/test_qt_docs.py",
     "bytes": 5458,
-    "sha256": "4e084779e51cb280dbc6d40e059e0ada349ba26bf40c1247cf03f96fa9ea2d7c"
+    "sha256": "2d1e8b386e62b46a503f567c2978ab4a22b1ebbe1f4fdd7830f93ecd38206655"
   },
   {
     "file": "tests/test_qt_edit_coordinator.py",
@@ -1136,8 +1136,8 @@
   },
   {
     "file": "tests/test_qt_neural_layout.py",
-    "bytes": 1338,
-    "sha256": "701f55c4e1abe70135092b1b1ea94b14efcc39361bace1e7f0d7c42ebd994471"
+    "bytes": 1643,
+    "sha256": "56cf5a30b6d7896d2cb6fd2f7951c0f2072678a0614d3a7b7a4b797a9fff521a"
   },
   {
     "file": "tests/test_qt_phase3_regressions.py",
@@ -1186,8 +1186,8 @@
   },
   {
     "file": "tests/test_qt_updates.py",
-    "bytes": 2755,
-    "sha256": "74218c2867add6557400fc376bcc4c2891c3363c888113f8e8c617aac754c31c"
+    "bytes": 2764,
+    "sha256": "f6251baf2f420a52086939bb689f3ebf63b1a61e294301a56598672612bec476"
   },
   {
     "file": "tests/test_qt_wrapping_layout.py",
@@ -1275,9 +1275,14 @@
     "sha256": "717e4cac6f355890d9ad87f4ac7ae0b579e22fbcfee957efc6817163473c1869"
   },
   {
+    "file": "tools/export_pidi_edge_model.py",
+    "bytes": 4549,
+    "sha256": "e57768c658b6b0805cddface3883fbfd63adac9df03903e0fbc0868f7f88803d"
+  },
+  {
     "file": "tools/generate_architecture_reference.py",
-    "bytes": 11236,
-    "sha256": "bf30722533d5b9b7028ce8c415a0bdf0bb02b2fb55edf2a9a496ff6f69f62af1"
+    "bytes": 11265,
+    "sha256": "9ab78523d99b35b97d4d03ef8cab38af156c99df360b77dbedbc638e87c1badf"
   },
   {
     "file": "tools/generate_doc_examples.py",

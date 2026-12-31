@@ -6,4 +6,4 @@ import os as _os
 # Mirrors kernelft.infrastructure.files.MAX_IMAGE_PIXELS (decompression-bomb guard).
 _os.environ.setdefault("OPENCV_IO_MAX_IMAGE_PIXELS", "120000000")
 
-__version__ = "1.6.0"
+__version__ = "1.7.0"

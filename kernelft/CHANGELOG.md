@@ -1,5 +1,16 @@
 # KernelFT changelog
 
+## 1.7.0 — Neural Edge runs on PiDi-Edge · 2026-12-30
+
+- Neural Edge now uses **PiDi-Edge Small** instead of the Union 512 ResU-Net. On 40 human-annotated photos, through KernelFT's own pipeline, Balanced goes from F1 0.718 to 0.802 and it wins on all 40. It draws clean contours where the old model filled hair, fur and wood with texture.
+- About 7 times faster (a 1280 × 720 photo: 9.0 s → 1.2 s on a 6-core laptop CPU), with less memory (660 → 376 MB) and a model file 25 times smaller (20.4 → 0.8 MB).
+- Interpretations are recalibrated for the new model: Structural 0.70, Balanced 0.60, Texture 0.40. It keeps less fur, hair and fabric than before; use Texture or raise the sensitivity if you want them.
+- If you used a model bundled with an earlier version you are moved to PiDi-Edge automatically. A model you installed yourself stays selected, and old models stay installed so existing history replays exactly.
+- A simpler Neural Edge panel: shorter notes, and the progress bar and STOP INFERENCE appear only while something is running.
+- Settings can load RGB-only models (three input channels) as well as guided ones (six).
+
+Neural Edge remains experimental and for non-commercial research. On 29 photos from other datasets it also scored higher in Balanced and Texture, but it misses more faint edges than Union 512 and Structural was not a clear improvement there.
+
 ## 1.6.0 — Neural Edge Union 512, security review and a new guide · 2026-11-25
 
 - Neural Edge now ships **Union 512**: one ResU-Net that reads RGB plus Sobel, Scharr and Laplacian guides with fixed normalization, trained and tiled at 512 px. Through KernelFT's own pipeline on human-annotated BIPED images it beats the previous model in every interpretation (validation, thin lines, 2 px F1: Structural 0.637→0.694, Balanced 0.679→0.706, Texture 0.659→0.693; the same gains hold on the test images), at the same speed.

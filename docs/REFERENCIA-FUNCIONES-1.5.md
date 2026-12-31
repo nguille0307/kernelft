@@ -8,7 +8,7 @@ Una llamada listada puede pertenecer a una rama condicional; no se promete que s
 No se resuelve despacho dinámico. Los callbacks lambda pertenecen al bloque que los construye;
 todos los callbacks con nombre y métodos privados sí se enumeran. Las funciones de tests
 expresan escenarios/contratos, no servicios del ejecutable. Los enlaces son relativos al repositorio.
-Cobertura: **162 archivos, 207 clases y 1527 funciones/métodos**.
+Cobertura: **163 archivos, 209 clases y 1536 funciones/métodos**.
 
 ## Índice por archivo
 
@@ -118,8 +118,8 @@ Cobertura: **162 archivos, 207 clases y 1527 funciones/métodos**.
 - [tests/test_installer_components.py](#archivo-tests-test-installer-components-py)
 - [tests/test_instructir_15.py](#archivo-tests-test-instructir-15-py)
 - [tests/test_neural_edge.py](#archivo-tests-test-neural-edge-py)
+- [tests/test_neural_edge_bundled.py](#archivo-tests-test-neural-edge-bundled-py)
 - [tests/test_neural_edge_refinement_study.py](#archivo-tests-test-neural-edge-refinement-study-py)
-- [tests/test_neural_edge_union.py](#archivo-tests-test-neural-edge-union-py)
 - [tests/test_preview_cache.py](#archivo-tests-test-preview-cache-py)
 - [tests/test_preview_history.py](#archivo-tests-test-preview-history-py)
 - [tests/test_preview_queue.py](#archivo-tests-test-preview-queue-py)
@@ -161,6 +161,7 @@ Cobertura: **162 archivos, 207 clases y 1527 funciones/métodos**.
 - [tests/test_shell_status.py](#archivo-tests-test-shell-status-py)
 - [tests/test_ui_logic.py](#archivo-tests-test-ui-logic-py)
 - [tests/test_zone_kernel.py](#archivo-tests-test-zone-kernel-py)
+- [tools/export_pidi_edge_model.py](#archivo-tools-export-pidi-edge-model-py)
 - [tools/generate_architecture_reference.py](#archivo-tools-generate-architecture-reference-py)
 - [tools/generate_doc_examples.py](#archivo-tools-generate-doc-examples-py)
 - [tools/neural_edge_refinement_study.py](#archivo-tools-neural-edge-refinement-study-py)
@@ -743,7 +744,7 @@ Bloque de entrada, catálogo o reexportación; no declara clases ni funciones pr
 
 [Archivo](../kernelft/domain/models.py) · import: `kernelft.domain.models`.
 
-Consumido directamente por: `kernelft/application/gallery_service.py`, `kernelft/application/image_export.py`, `kernelft/application/settings_service.py`, `kernelft/domain/protocols.py`, `kernelft/infrastructure/gallery_repository.py`, `kernelft/infrastructure/release_diagnostics.py`, `kernelft/infrastructure/settings.py`, `kernelft/ui/qt/controllers/document_controller.py`, `kernelft/ui/qt/controllers/gallery_coordinator.py`, `kernelft/ui/qt/controllers/gallery_save_coordinator.py`, `kernelft/ui/qt/shell/export.py`, `kernelft/ui/qt/shell/settings.py`, `kernelft/ui/qt/views/gallery_view.py`, `kernelft/ui/qt/views/save_dialog.py`, `kernelft/ui/qt/views/settings_view.py`, `kernelft/ui/themes.py`, `tests/fuzz/test_fuzz_inputs.py`, `tests/test_filter_settings.py`, `tests/test_gallery.py`, `tests/test_infrastructure.py`, `tests/test_neural_edge.py`, `tests/test_neural_edge_union.py`, `tests/test_product_workflows.py`, `tests/test_qt_gallery.py`, `tests/test_qt_settings.py`, `tests/test_qt_themes_shortcuts.py`, `tests/test_release_15.py`, `tests/test_security_hardening.py`.
+Consumido directamente por: `kernelft/application/gallery_service.py`, `kernelft/application/image_export.py`, `kernelft/application/settings_service.py`, `kernelft/domain/protocols.py`, `kernelft/infrastructure/gallery_repository.py`, `kernelft/infrastructure/release_diagnostics.py`, `kernelft/infrastructure/settings.py`, `kernelft/ui/qt/controllers/document_controller.py`, `kernelft/ui/qt/controllers/gallery_coordinator.py`, `kernelft/ui/qt/controllers/gallery_save_coordinator.py`, `kernelft/ui/qt/shell/export.py`, `kernelft/ui/qt/shell/settings.py`, `kernelft/ui/qt/views/gallery_view.py`, `kernelft/ui/qt/views/save_dialog.py`, `kernelft/ui/qt/views/settings_view.py`, `kernelft/ui/themes.py`, `tests/fuzz/test_fuzz_inputs.py`, `tests/test_filter_settings.py`, `tests/test_gallery.py`, `tests/test_infrastructure.py`, `tests/test_neural_edge.py`, `tests/test_neural_edge_bundled.py`, `tests/test_product_workflows.py`, `tests/test_qt_gallery.py`, `tests/test_qt_settings.py`, `tests/test_qt_themes_shortcuts.py`, `tests/test_release_15.py`, `tests/test_security_hardening.py`.
 
 #### Clase `ImageFormat`
 
@@ -851,7 +852,7 @@ Datos/constantes del módulo: `NEURAL_EDGE_INTERPRETATIONS_ENABLED`, `__all__`.
 
 Dependencias internas: `kernelft.domain.protocols`.
 
-Consumido directamente por: `kernelft/infrastructure/neural_edge.py`, `kernelft/infrastructure/release_diagnostics.py`, `kernelft/ui/qt/controllers/neural_edge_coordinator.py`, `kernelft/ui/qt/shell/neural.py`, `kernelft/ui/qt/views/neural_edge_view.py`, `tests/test_neural_edge.py`, `tests/test_neural_edge_union.py`, `tests/test_qt_neural_background.py`.
+Consumido directamente por: `kernelft/infrastructure/neural_edge.py`, `kernelft/infrastructure/release_diagnostics.py`, `kernelft/ui/qt/controllers/neural_edge_coordinator.py`, `kernelft/ui/qt/shell/neural.py`, `kernelft/ui/qt/views/neural_edge_view.py`, `tests/test_neural_edge.py`, `tests/test_neural_edge_bundled.py`, `tests/test_qt_neural_background.py`.
 
 #### Clase `NeuralEdgeParameters`
 
@@ -1170,7 +1171,7 @@ Campos/contrato: `height: int`, `width: int`, `data: bytes`.
 
 Infrastructure adapters.
 
-Consumido directamente por: `kernelft/infrastructure/release_diagnostics.py`, `tests/test_installer_components.py`, `tests/test_neural_edge_union.py`.
+Consumido directamente por: `kernelft/infrastructure/release_diagnostics.py`, `tests/test_installer_components.py`, `tests/test_neural_edge_bundled.py`.
 
 Bloque de entrada, catálogo o reexportación; no declara clases ni funciones propias.
 
@@ -1188,7 +1189,7 @@ Dependencias internas: `kernelft.infrastructure.neural_edge`.
 
 Consumido directamente por: `kernelft/ui/qt/app.py`.
 
-- **`seed_model(manager, repository, *, first_launch: bool) -> None`** ([código](../kernelft/infrastructure/bundled_model.py#L16))
+- **`seed_model(manager, repository, *, first_launch: bool) -> None`** ([código](../kernelft/infrastructure/bundled_model.py#L17))
   Colabora mediante: `NeuralEdgeModelContract.read`, `contract_path.is_file`, `is_file`, `manager.install`, `manager.set_managed_default`, `replace`, `repository.load`, `repository.save`.
 
 <a id="archivo-kernelft-infrastructure-files-py"></a>
@@ -1201,7 +1202,7 @@ Shared file primitives: content hashing, atomic writes and Unicode-safe image de
 
 Datos/constantes del módulo: `MAX_IMAGE_PIXELS`, `_BLOCK`.
 
-Consumido directamente por: `kernelft/application/gallery_service.py`, `kernelft/infrastructure/image_processor.py`, `kernelft/infrastructure/instructir.py`, `kernelft/infrastructure/neural_edge.py`, `kernelft/infrastructure/reconstruction_planner.py`, `tests/test_neural_edge_union.py`.
+Consumido directamente por: `kernelft/application/gallery_service.py`, `kernelft/infrastructure/image_processor.py`, `kernelft/infrastructure/instructir.py`, `kernelft/infrastructure/neural_edge.py`, `kernelft/infrastructure/reconstruction_planner.py`, `tests/test_neural_edge_bundled.py`.
 
 - **`sha256_file(path: Path) -> str`** ([código](../kernelft/infrastructure/files.py#L25))
   Devuelve `str`. Colabora mediante: `Path`, `digest.hexdigest`, `digest.update`, `hashlib.sha256`, `iter`, `open`.
@@ -1438,156 +1439,159 @@ Base(s): `object`. [Código](../kernelft/infrastructure/instructir_wordpiece.py#
 
 Validated ONNX runtime and deterministic RGB edge composition.
 
-Datos/constantes del módulo: `PREPROCESSING_ID`, `PREPROCESSING_V2_ID`, `NO_MODEL_MESSAGE`, `POSTPROCESSING_ID`, `_V2_GUIDES`, `PREPROCESSORS`, `ProgressCallback`, `__all__`.
+Datos/constantes del módulo: `PREPROCESSING_ID`, `PREPROCESSING_V2_ID`, `PREPROCESSING_RGB_ID`, `_GUIDED_CHANNELS`, `INPUT_CHANNELS`, `NO_MODEL_MESSAGE`, `POSTPROCESSING_ID`, `_V2_GUIDES`, `PREPROCESSORS`, `ProgressCallback`, `__all__`.
 
 Dependencias internas: `kernelft.domain.neural_edge`, `kernelft.domain.protocols`, `kernelft.infrastructure.files`, `kernelft.infrastructure.inference_stop`, `kernelft.infrastructure.resource_budget`.
 
-Consumido directamente por: `kernelft/infrastructure/bundled_model.py`, `kernelft/ui/qt/app.py`, `kernelft/ui/qt/controllers/neural_edge_coordinator.py`, `kernelft/ui/qt/main_window.py`, `kernelft/ui/qt/views/settings_view.py`, `packaging/prepare.py`, `tests/fuzz/test_fuzz_inputs.py`, `tests/test_installer_components.py`, `tests/test_neural_edge.py`, `tests/test_neural_edge_union.py`, `tests/test_security_hardening.py`, `tools/neural_edge_refinement_study.py`.
+Consumido directamente por: `kernelft/infrastructure/bundled_model.py`, `kernelft/ui/qt/app.py`, `kernelft/ui/qt/controllers/neural_edge_coordinator.py`, `kernelft/ui/qt/main_window.py`, `kernelft/ui/qt/views/settings_view.py`, `packaging/prepare.py`, `tests/fuzz/test_fuzz_inputs.py`, `tests/test_installer_components.py`, `tests/test_neural_edge.py`, `tests/test_neural_edge_bundled.py`, `tests/test_security_hardening.py`, `tools/neural_edge_refinement_study.py`.
 
 #### Clase `NeuralEdgeError`
 
-Base(s): `RuntimeError`. [Código](../kernelft/infrastructure/neural_edge.py#L32).
+Base(s): `RuntimeError`. [Código](../kernelft/infrastructure/neural_edge.py#L40).
 
 Controlled product-facing inference or artifact error.
 
 #### Clase `NeuralEdgeCancelled`
 
-Base(s): `NeuralEdgeError`. [Código](../kernelft/infrastructure/neural_edge.py#L36).
+Base(s): `NeuralEdgeError`. [Código](../kernelft/infrastructure/neural_edge.py#L44).
 
 #### Clase `NeuralEdgeModelContract`
 
-Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L41).
+Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L49).
 
 Campos/contrato: `format_version: int`, `model_id: str`, `version: str`, `profile: str`, `model_sha256: str`, `input_name: str`, `output_name: str`, `input_channels: tuple[str, ...]`, `color: str`, `layout: str`, `value_range: tuple[float, float]`, `stride: int`, `training_patch: int`, `recommended_tile: int`, `overlap: int`, `preprocessing_id: str`, `postprocessing_id: str`, `default_detail: float`, `default_threshold: float`, `default_width: int`, `support_threshold: float`, `parameters: int`, `presets: tuple[tuple[str, float, float], ...]`.
 
-- **`NeuralEdgeModelContract.from_mapping(cls, payload: dict[str, object]) -> 'NeuralEdgeModelContract'`** ([código](../kernelft/infrastructure/neural_edge.py#L69)) · decoradores: `classmethod`
+- **`NeuralEdgeModelContract.from_mapping(cls, payload: dict[str, object]) -> 'NeuralEdgeModelContract'`** ([código](../kernelft/infrastructure/neural_edge.py#L77)) · decoradores: `classmethod`
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `'NeuralEdgeModelContract'`. Colabora mediante: `NeuralEdgeError`, `cls._from_mapping`.
 
-- **`NeuralEdgeModelContract._from_mapping(cls, payload: dict[str, object]) -> 'NeuralEdgeModelContract'`** ([código](../kernelft/infrastructure/neural_edge.py#L80)) · decoradores: `classmethod`
+- **`NeuralEdgeModelContract._from_mapping(cls, payload: dict[str, object]) -> 'NeuralEdgeModelContract'`** ([código](../kernelft/infrastructure/neural_edge.py#L88)) · decoradores: `classmethod`
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `'NeuralEdgeModelContract'`. Colabora mediante: `NeuralEdgeError`, `_parse_presets`, `cls`, `contract.validate`, `defaults.get`, `float`, `int`, `isinstance`, `lower`, `payload.get`, `str`, `strip`, `tuple`.
 
-- **`NeuralEdgeModelContract.read(cls, path: Path) -> 'NeuralEdgeModelContract'`** ([código](../kernelft/infrastructure/neural_edge.py#L115)) · decoradores: `classmethod`
+- **`NeuralEdgeModelContract.read(cls, path: Path) -> 'NeuralEdgeModelContract'`** ([código](../kernelft/infrastructure/neural_edge.py#L123)) · decoradores: `classmethod`
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `'NeuralEdgeModelContract'`. Colabora mediante: `NeuralEdgeError`, `cls.from_mapping`, `isinstance`, `json.loads`, `path.read_text`.
 
-- **`NeuralEdgeModelContract.validate(self) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L124))
+- **`NeuralEdgeModelContract.validate(self) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L132))
   Puede lanzar explícitamente: `NeuralEdgeError`. Colabora mediante: `NeuralEdgeError`, `NeuralEdgeParameters`, `NeuralEdgeParameters.refined`, `any`, `len`.
 
-- **`NeuralEdgeModelContract.preset_table(self) -> dict[str, tuple[float, float]] | None`** ([código](../kernelft/infrastructure/neural_edge.py#L160)) · decoradores: `property`
+- **`NeuralEdgeModelContract.preset_table(self) -> dict[str, tuple[float, float]] | None`** ([código](../kernelft/infrastructure/neural_edge.py#L171)) · decoradores: `property`
   Devuelve `dict[str, tuple[float, float]] | None`.
 
-- **`NeuralEdgeModelContract.to_mapping(self) -> dict[str, object]`** ([código](../kernelft/infrastructure/neural_edge.py#L163))
+- **`NeuralEdgeModelContract.to_mapping(self) -> dict[str, object]`** ([código](../kernelft/infrastructure/neural_edge.py#L174))
   Devuelve `dict[str, object]`. Colabora mediante: `asdict`, `payload.pop`.
 
-- **`_parse_presets(value: object) -> tuple[tuple[str, float, float], ...]`** ([código](../kernelft/infrastructure/neural_edge.py#L177))
+- **`_parse_presets(value: object) -> tuple[tuple[str, float, float], ...]`** ([código](../kernelft/infrastructure/neural_edge.py#L188))
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `tuple[tuple[str, float, float], ...]`. Colabora mediante: `NeuralEdgeError`, `float`, `isinstance`, `len`, `parsed.append`, `sorted`, `str`, `tuple`, `value.items`.
 
 #### Clase `InstalledNeuralEdgeModel`
 
-Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L191).
+Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L202).
 
 Campos/contrato: `directory: Path`, `model_path: Path`, `contract_path: Path`, `sha256: str`, `contract: NeuralEdgeModelContract`.
 
 #### Clase `NeuralEdgeModelManager`
 
-Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L201).
+Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L212).
 
 Install artifacts atomically and address them by immutable content hash.
 
-- **`NeuralEdgeModelManager.__init__(self, root: Path, *, maximum_bytes: int=1000000000, validate_onnx: bool=True) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L204))
+- **`NeuralEdgeModelManager.__init__(self, root: Path, *, maximum_bytes: int=1000000000, validate_onnx: bool=True) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L215))
   Actualiza estado: `self.maximum_bytes`, `self.root`, `self.validate_onnx`.
 
-- **`NeuralEdgeModelManager._validate_onnx_graph(model_path: Path, contract: NeuralEdgeModelContract) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L216)) · decoradores: `staticmethod`
+- **`NeuralEdgeModelManager._validate_onnx_graph(model_path: Path, contract: NeuralEdgeModelContract) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L227)) · decoradores: `staticmethod`
   Puede lanzar explícitamente: `NeuralEdgeError`. Colabora mediante: `NeuralEdgeError`, `any`, `len`, `onnx.checker.check_model`, `onnx.load`, `str`, `versions.get`.
 
-- **`NeuralEdgeModelManager.install(self, model_path: Path, contract_path: Path | None=None) -> InstalledNeuralEdgeModel`** ([código](../kernelft/infrastructure/neural_edge.py#L259))
+- **`NeuralEdgeModelManager.install(self, model_path: Path, contract_path: Path | None=None) -> InstalledNeuralEdgeModel`** ([código](../kernelft/infrastructure/neural_edge.py#L271))
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `InstalledNeuralEdgeModel`. Colabora mediante: `InstalledNeuralEdgeModel`, `NeuralEdgeError`, `NeuralEdgeModelContract.read`, `Path`, `candidate_contract.is_file`, `contract.to_mapping`, `destination.exists`, `json.dumps`, `model_path.is_file`, `model_path.resolve`, `model_path.stat`, `model_path.suffix.lower`, `model_path.with_suffix`, `os.replace`, `self._validate_onnx_graph`, `self.resolve`, `self.root.mkdir`, `sha256_file`, `shutil.copy2`, `shutil.rmtree`, `sibling.is_file`, `tempfile.mkdtemp`, `write_text`.
 
-- **`NeuralEdgeModelManager.resolve(self, digest: str) -> InstalledNeuralEdgeModel`** ([código](../kernelft/infrastructure/neural_edge.py#L299))
+- **`NeuralEdgeModelManager.resolve(self, digest: str) -> InstalledNeuralEdgeModel`** ([código](../kernelft/infrastructure/neural_edge.py#L311))
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `InstalledNeuralEdgeModel`. Colabora mediante: `InstalledNeuralEdgeModel`, `NeuralEdgeError`, `NeuralEdgeModelContract.read`, `any`, `contract_path.is_file`, `digest.strip`, `len`, `lower`, `model_path.is_file`, `sha256_file`.
 
-- **`NeuralEdgeModelManager.managed_default_sha256(self) -> str | None`** ([código](../kernelft/infrastructure/neural_edge.py#L316))
+- **`NeuralEdgeModelManager.managed_default_sha256(self) -> str | None`** ([código](../kernelft/infrastructure/neural_edge.py#L328))
   Devuelve `str | None`. Colabora mediante: `json.loads`, `marker.is_file`, `marker.read_text`, `self.resolve`, `str`.
 
-- **`NeuralEdgeModelManager.set_managed_default(self, digest: str) -> InstalledNeuralEdgeModel`** ([código](../kernelft/infrastructure/neural_edge.py#L328))
+- **`NeuralEdgeModelManager.set_managed_default(self, digest: str) -> InstalledNeuralEdgeModel`** ([código](../kernelft/infrastructure/neural_edge.py#L340))
   Devuelve `InstalledNeuralEdgeModel`. Colabora mediante: `json.dumps`, `os.replace`, `self.resolve`, `self.root.mkdir`, `temporary.write_text`.
 
-- **`_normalized(response: np.ndarray) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L340))
+- **`_normalized(response: np.ndarray) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L352))
   Devuelve `np.ndarray`. Colabora mediante: `astype`, `float`, `max`, `np.asarray`, `np.clip`, `np.percentile`.
 
-- **`build_rgb_guidance(image_bgr: ImageArray) -> tuple[np.ndarray, np.ndarray]`** ([código](../kernelft/infrastructure/neural_edge.py#L346))
+- **`build_rgb_guidance(image_bgr: ImageArray) -> tuple[np.ndarray, np.ndarray]`** ([código](../kernelft/infrastructure/neural_edge.py#L358))
   Return six-channel RGB/guidance input and the fused classical support base. Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `tuple[np.ndarray, np.ndarray]`. Colabora mediante: `NeuralEdgeError`, `_normalized`, `astype`, `cv2.Laplacian`, `cv2.cvtColor`, `cv2.split`, `guidance.max`, `np.ascontiguousarray`, `np.concatenate`, `np.sqrt`, `np.square`, `np.stack`, `np.sum`, `transpose`, `vector_gradient`.
 
-- **`build_rgb_guidance.<local>.vector_gradient(operator: Callable[..., np.ndarray], kernel: int | None=None) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L352))
+- **`build_rgb_guidance.<local>.vector_gradient(operator: Callable[..., np.ndarray], kernel: int | None=None) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L364))
   Devuelve `np.ndarray`. Colabora mediante: `cv2.split`, `np.maximum`, `np.sqrt`, `np.sum`, `operator`, `values.append`.
 
-- **`_v2_response(rgb: np.ndarray, operator: str, sigma: float, size: int, ksize: int, scale: float) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L379))
+- **`_v2_response(rgb: np.ndarray, operator: str, sigma: float, size: int, ksize: int, scale: float) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L391))
   Devuelve `np.ndarray`. Colabora mediante: `cv2.GaussianBlur`, `cv2.Laplacian`, `derivative`, `mean`, `np.maximum`, `np.sqrt`, `np.square`.
 
-- **`_v2_gains() -> tuple[float, ...]`** ([código](../kernelft/infrastructure/neural_edge.py#L391))
+- **`_v2_gains() -> tuple[float, ...]`** ([código](../kernelft/infrastructure/neural_edge.py#L403))
   Fixed unit-step normalization, never estimated from the user's image. Devuelve `tuple[float, ...]`. Colabora mediante: `_v2_response`, `float`, `max`, `np.zeros`, `tuple`.
 
-- **`build_rgb_guidance_v2(image_bgr: ImageArray) -> tuple[np.ndarray, np.ndarray]`** ([código](../kernelft/infrastructure/neural_edge.py#L401))
+- **`build_rgb_guidance_v2(image_bgr: ImageArray) -> tuple[np.ndarray, np.ndarray]`** ([código](../kernelft/infrastructure/neural_edge.py#L413))
   Six-channel input of the Unión 512 model and its max-guide support base. Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `tuple[np.ndarray, np.ndarray]`. Colabora mediante: `NeuralEdgeError`, `_v2_gains`, `_v2_response`, `astype`, `cv2.cvtColor`, `guidance.max`, `np.ascontiguousarray`, `np.clip`, `np.concatenate`, `np.stack`, `transpose`, `zip`.
 
-- **`compose_rgb_edges(image_bgr: ImageArray, probability: np.ndarray, support_base: np.ndarray, parameters: NeuralEdgeParameters, *, support_threshold: float) -> ImageArray`** ([código](../kernelft/infrastructure/neural_edge.py#L418))
+- **`build_rgb(image_bgr: ImageArray) -> tuple[np.ndarray, np.ndarray]`** ([código](../kernelft/infrastructure/neural_edge.py#L427))
+  Three-channel PiDi-Edge input; without guides the classical support is empty. Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `tuple[np.ndarray, np.ndarray]`. Colabora mediante: `NeuralEdgeError`, `astype`, `np.ascontiguousarray`, `np.zeros`, `transpose`.
+
+- **`compose_rgb_edges(image_bgr: ImageArray, probability: np.ndarray, support_base: np.ndarray, parameters: NeuralEdgeParameters, *, support_threshold: float) -> ImageArray`** ([código](../kernelft/infrastructure/neural_edge.py#L442))
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `ImageArray`. Colabora mediante: `NeuralEdgeError`, `all`, `cv2.dilate`, `mask.astype`, `np.clip`, `np.isfinite`, `np.ones`, `np.zeros_like`, `probability.astype`, `refined_edge_mask`, `support.astype`, `support_base.astype`.
 
-- **`refined_edge_mask(image: ImageArray, probability: np.ndarray, support: np.ndarray, parameters: NeuralEdgeParameters) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L452))
+- **`refined_edge_mask(image: ImageArray, probability: np.ndarray, support: np.ndarray, parameters: NeuralEdgeParameters) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L476))
   Frozen calibrated v2: colour-vector NMS, hysteresis, no component pruning. Devuelve `np.ndarray`. Colabora mediante: `cv2.GaussianBlur`, `cv2.Sobel`, `cv2.connectedComponents`, `cv2.dilate`, `cv2.getStructuringElement`, `cv2.remap`, `image.astype`, `mask.astype`, `np.arctan2`, `np.cos`, `np.indices`, `np.sin`, `np.unique`, `np.where`, `np.zeros`, `sum`, `weak.astype`.
 
 #### Clase `_InferenceSession`
 
-Base(s): `Protocol`. [Código](../kernelft/infrastructure/neural_edge.py#L478).
+Base(s): `Protocol`. [Código](../kernelft/infrastructure/neural_edge.py#L502).
 
-- **`_InferenceSession.run(self, output_names: list[str], feeds: dict[str, np.ndarray]) -> list[np.ndarray]`** ([código](../kernelft/infrastructure/neural_edge.py#L479))
+- **`_InferenceSession.run(self, output_names: list[str], feeds: dict[str, np.ndarray]) -> list[np.ndarray]`** ([código](../kernelft/infrastructure/neural_edge.py#L503))
   Declaración de contrato o implementación sin efectos/calls detectables por AST; consulta el enlace de código.
 
 #### Clase `OnnxNeuralEdgeRuntime`
 
-Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L485).
+Base(s): `object`. [Código](../kernelft/infrastructure/neural_edge.py#L509).
 
 Lazy CPU ONNX inference with deterministic tiling and probability caching.
 
-- **`OnnxNeuralEdgeRuntime.__init__(self, manager: NeuralEdgeModelManager, *, model_sha256: str | None=None, threads: int=0, tile_size: int=0, session_factory: Callable[[Path, int], _InferenceSession] | None=None, cache_entries: int=3, cache_bytes: int=128 * 1024 * 1024, session_entries: int=2) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L488))
+- **`OnnxNeuralEdgeRuntime.__init__(self, manager: NeuralEdgeModelManager, *, model_sha256: str | None=None, threads: int=0, tile_size: int=0, session_factory: Callable[[Path, int], _InferenceSession] | None=None, cache_entries: int=3, cache_bytes: int=128 * 1024 * 1024, session_entries: int=2) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L512))
   Actualiza estado: `self._active_model_sha256`, `self._cache`, `self._cache_bytes`, `self._cache_entries`, `self._contracts`, `self._lock`, `self._session_entries`, `self._session_factory`, `self._sessions`, `self.manager`, `self.threads`, `self.tile_size`. Colabora mediante: `OrderedDict`, `RLock`, `int`, `max`.
 
-- **`OnnxNeuralEdgeRuntime.active_model_sha256(self) -> str | None`** ([código](../kernelft/infrastructure/neural_edge.py#L515)) · decoradores: `property`
+- **`OnnxNeuralEdgeRuntime.active_model_sha256(self) -> str | None`** ([código](../kernelft/infrastructure/neural_edge.py#L539)) · decoradores: `property`
   Devuelve `str | None`.
 
-- **`OnnxNeuralEdgeRuntime.activate(self, digest: str | None) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L518))
+- **`OnnxNeuralEdgeRuntime.activate(self, digest: str | None) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L542))
   Actualiza estado: `self._active_model_sha256`. Colabora mediante: `self.manager.resolve`.
 
-- **`OnnxNeuralEdgeRuntime.configure(self, *, threads: int, tile_size: int) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L523))
+- **`OnnxNeuralEdgeRuntime.configure(self, *, threads: int, tile_size: int) -> None`** ([código](../kernelft/infrastructure/neural_edge.py#L547))
   Actualiza estado: `self.threads`, `self.tile_size`. Colabora mediante: `int`, `max`, `self._sessions.clear`.
 
-- **`OnnxNeuralEdgeRuntime.status(self) -> tuple[bool, str]`** ([código](../kernelft/infrastructure/neural_edge.py#L533))
+- **`OnnxNeuralEdgeRuntime.status(self) -> tuple[bool, str]`** ([código](../kernelft/infrastructure/neural_edge.py#L557))
   Devuelve `tuple[bool, str]`. Colabora mediante: `self._session`, `self.manager.resolve`, `str`, `upper`.
 
-- **`OnnxNeuralEdgeRuntime.prepare(self, digest: str | None, *, threads: int, tile_size: int) -> tuple[bool, str]`** ([código](../kernelft/infrastructure/neural_edge.py#L546))
+- **`OnnxNeuralEdgeRuntime.prepare(self, digest: str | None, *, threads: int, tile_size: int) -> tuple[bool, str]`** ([código](../kernelft/infrastructure/neural_edge.py#L570))
   Validate and warm a selected model once; call from a serialized worker. UI readiness is cached by its coordinator, never used to bypass the model integrity validation performed by probability() before inference. Actualiza estado: `self._active_model_sha256`. Devuelve `tuple[bool, str]`. Colabora mediante: `self._session`, `self.configure`, `self.manager.resolve`.
 
-- **`OnnxNeuralEdgeRuntime.preprocessing_id(self, digest: str) -> str`** ([código](../kernelft/infrastructure/neural_edge.py#L562))
+- **`OnnxNeuralEdgeRuntime.preprocessing_id(self, digest: str) -> str`** ([código](../kernelft/infrastructure/neural_edge.py#L586))
   Devuelve `str`. Colabora mediante: `self._contracts.get`.
 
-- **`OnnxNeuralEdgeRuntime.preset_table(self, digest: str) -> dict[str, tuple[float, float]] | None`** ([código](../kernelft/infrastructure/neural_edge.py#L566))
+- **`OnnxNeuralEdgeRuntime.preset_table(self, digest: str) -> dict[str, tuple[float, float]] | None`** ([código](../kernelft/infrastructure/neural_edge.py#L590))
   Devuelve `dict[str, tuple[float, float]] | None`. Colabora mediante: `self._contracts.get`.
 
-- **`OnnxNeuralEdgeRuntime._create_session(model_path: Path, threads: int) -> _InferenceSession`** ([código](../kernelft/infrastructure/neural_edge.py#L571)) · decoradores: `staticmethod`
+- **`OnnxNeuralEdgeRuntime._create_session(model_path: Path, threads: int) -> _InferenceSession`** ([código](../kernelft/infrastructure/neural_edge.py#L595)) · decoradores: `staticmethod`
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `_InferenceSession`. Colabora mediante: `NeuralEdgeError`, `inference_threads`, `ort.InferenceSession`, `ort.SessionOptions`, `str`.
 
-- **`OnnxNeuralEdgeRuntime._session(self, installed: InstalledNeuralEdgeModel) -> _InferenceSession`** ([código](../kernelft/infrastructure/neural_edge.py#L590))
+- **`OnnxNeuralEdgeRuntime._session(self, installed: InstalledNeuralEdgeModel) -> _InferenceSession`** ([código](../kernelft/infrastructure/neural_edge.py#L614))
   Puede lanzar explícitamente: `NeuralEdgeError`. Devuelve `_InferenceSession`. Colabora mediante: `NeuralEdgeError`, `hasattr`, `len`, `self._session_factory`, `self._sessions.get`, `self._sessions.move_to_end`, `self._sessions.popitem`, `session.get_inputs`, `session.get_outputs`.
 
-- **`OnnxNeuralEdgeRuntime._positions(length: int, tile: int, overlap: int) -> list[int]`** ([código](../kernelft/infrastructure/neural_edge.py#L614)) · decoradores: `staticmethod`
+- **`OnnxNeuralEdgeRuntime._positions(length: int, tile: int, overlap: int) -> list[int]`** ([código](../kernelft/infrastructure/neural_edge.py#L638)) · decoradores: `staticmethod`
   Devuelve `list[int]`. Colabora mediante: `list`, `max`, `range`, `values.append`.
 
-- **`OnnxNeuralEdgeRuntime._infer_probability(self, features: np.ndarray, installed: InstalledNeuralEdgeModel, *, preview: bool, cancel_event: Event | None, progress: ProgressCallback | None, tile_size: int=0) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L623))
+- **`OnnxNeuralEdgeRuntime._infer_probability(self, features: np.ndarray, installed: InstalledNeuralEdgeModel, *, preview: bool, cancel_event: Event | None, progress: ProgressCallback | None, tile_size: int=0) -> np.ndarray`** ([código](../kernelft/infrastructure/neural_edge.py#L647))
   Puede lanzar explícitamente: `NeuralEdgeCancelled`, `NeuralEdgeError`. Devuelve `np.ndarray`. Colabora mediante: `NeuralEdgeCancelled`, `NeuralEdgeError`, `astype`, `cancel_event.is_set`, `cancel_event.run_options`, `isinstance`, `len`, `max`, `np.asarray`, `np.ascontiguousarray`, `np.hanning`, `np.maximum`, `np.outer`, `np.pad`, `np.zeros`, `np.zeros_like`, `progress`, `self._positions`, `self._session`, `session.run`.
 
-- **`OnnxNeuralEdgeRuntime.probability(self, image: ImageArray, *, model_sha256: str | None=None, preview: bool=False, cancel_event: Event | None=None, progress: ProgressCallback | None=None, tile_size: int=0) -> tuple[np.ndarray, np.ndarray, NeuralEdgeModelContract]`** ([código](../kernelft/infrastructure/neural_edge.py#L692))
+- **`OnnxNeuralEdgeRuntime.probability(self, image: ImageArray, *, model_sha256: str | None=None, preview: bool=False, cancel_event: Event | None=None, progress: ProgressCallback | None=None, tile_size: int=0) -> tuple[np.ndarray, np.ndarray, NeuralEdgeModelContract]`** ([código](../kernelft/infrastructure/neural_edge.py#L716))
   Puede lanzar explícitamente: `NeuralEdgeCancelled`, `NeuralEdgeError`. Devuelve `tuple[np.ndarray, np.ndarray, NeuralEdgeModelContract]`. Colabora mediante: `NeuralEdgeCancelled`, `NeuralEdgeError`, `cancel_event.is_set`, `hashlib.sha256`, `hexdigest`, `len`, `memoryview`, `np.ascontiguousarray`, `probability.copy`, `self._cache.get`, `self._cache.move_to_end`, `self._cache.pop`, `self._cache.popitem`, `self._cache.values`, `self._infer_probability`, `self.manager.resolve`, `sum`, `support.copy`.
 
-- **`OnnxNeuralEdgeRuntime.process(self, image: ImageArray, parameters: NeuralEdgeParameters, *, model_sha256: str | None=None, preview: bool=False, cancel_event: Event | None=None, progress: ProgressCallback | None=None) -> ImageArray`** ([código](../kernelft/infrastructure/neural_edge.py#L736))
+- **`OnnxNeuralEdgeRuntime.process(self, image: ImageArray, parameters: NeuralEdgeParameters, *, model_sha256: str | None=None, preview: bool=False, cancel_event: Event | None=None, progress: ProgressCallback | None=None) -> ImageArray`** ([código](../kernelft/infrastructure/neural_edge.py#L760))
   Puede lanzar explícitamente: `NeuralEdgeCancelled`. Devuelve `ImageArray`. Colabora mediante: `NeuralEdgeCancelled`, `cancel_event.is_set`, `compose_rgb_edges`, `self.probability`.
 
 <a id="archivo-kernelft-infrastructure-paths-py"></a>
@@ -4104,63 +4108,63 @@ Base(s): `RasterImageView`. [Código](../kernelft/ui/qt/views/neural_edge_view.p
 Base(s): `QWidget`. [Código](../kernelft/ui/qt/views/neural_edge_view.py#L42).
 
 - **`NeuralEdgeView.__init__(self, parent: QWidget | None=None, *, interpretations_enabled: bool=NEURAL_EDGE_INTERPRETATIONS_ENABLED, managed_gallery_dir: Path | None=None) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L49))
-  Actualiza estado: `self._busy`, `self._document_available`, `self._interpretations_enabled`, `self._managed_gallery_dir`, `self._metadata`, `self._model_available`, `self._original`, `self._preset_table`, `self._result`, `self._source_path`, `self._zoom_actual`, `self.apply_button`, `self.cancel_button`, `self.compare`, `self.controls_scroll`, `self.cpu_warning`, `self.detail`, `self.export_button`, `self.fidelity_warning`, `self.image_view`, `self.interpretation`, `self.message`, `self.model_status`, `self.open_button`, `self.preset_button`, `self.preset_description`, `self.preview_button`, `self.progress`, `self.return_button`, `self.source_label`, `self.threshold`, `self.width`, `self.zoom_button`. Colabora mediante: `AsciiActionButton`, `AsciiComboBox`, `AsciiElidedLabel`, `AsciiPanel`, `QFormLayout`, `QHBoxLayout`, `QLabel`, `QProgressBar`, `QScrollArea`, `QSpinBox`, `WrappingLayout`, `_NeuralRasterView`, `__init__`, `controls.body_layout.addLayout`, `controls.body_layout.addStretch`, `controls.body_layout.addWidget`, `form.addRow`, `form.setContentsMargins`, `form.setFieldGrowthPolicy`, `form.setRowWrapPolicy`, `form.setVerticalSpacing`, `note.setWordWrap`, `preview_panel.body_layout.addLayout`, `preview_panel.body_layout.addWidget`, `preview_panel.body_layout.setContentsMargins`, `root.addWidget`, `root.setContentsMargins`, `root.setSpacing`, `self._show_preset_description`, `self._sync_enabled`, `self.apply_button.clicked.connect`, `self.apply_button.setProperty`, `self.cancel_button.clicked.connect`, `self.cancel_button.setEnabled`, `self.compare.addItems`, `self.compare.currentIndexChanged.connect`, `self.controls_scroll.setFrameStyle`, `self.controls_scroll.setMaximumWidth`, `self.controls_scroll.setMinimumWidth`, `self.controls_scroll.setObjectName`, `self.controls_scroll.setWidget`, `self.controls_scroll.setWidgetResizable`, `self.cpu_warning.setObjectName`, `self.detail.hide`, `self.detail.setObjectName`, `self.detail.setRange`, `self.detail.setSuffix`, `self.detail.setValue`, `self.export_button.clicked.connect`, `self.export_button.setEnabled`, `self.fidelity_warning.setObjectName`, `self.image_view.setDragMode`, `self.image_view.setObjectName`, `self.interpretation.addItem`, `self.interpretation.currentIndexChanged.connect`, `self.interpretation.findData`, `self.interpretation.setCurrentIndex`, `self.message.setObjectName`, `self.message.setWordWrap`, `self.model_status.setObjectName`, `self.model_status.setWordWrap`, `self.open_button.clicked.connect`, `self.preset_button.clicked.connect`, `self.preset_description.setObjectName`, `self.preset_description.setWordWrap`, `self.preview_button.clicked.connect`, `self.progress.setObjectName`, `self.progress.setRange`, `self.progress.setTextVisible`, `self.progress.setValue`, `self.return_button.clicked.connect`, `self.setObjectName`, `self.threshold.setObjectName`, `self.threshold.setRange`, `self.threshold.setSuffix`, `self.threshold.setToolTip`, `self.threshold.setValue`, `self.threshold.valueChanged.connect`, `self.width.addItem`, `self.width.currentIndexChanged.connect`, `self.zoom_button.clicked.connect`, `super`, `toolbar.addWidget`, `toolbar.setObjectName`, `warning.setWordWrap`.
+  Actualiza estado: `self._busy`, `self._document_available`, `self._interpretations_enabled`, `self._managed_gallery_dir`, `self._metadata`, `self._model_available`, `self._original`, `self._preset_table`, `self._result`, `self._source_path`, `self._zoom_actual`, `self.apply_button`, `self.cancel_button`, `self.compare`, `self.controls_scroll`, `self.cpu_warning`, `self.detail`, `self.export_button`, `self.fidelity_warning`, `self.image_view`, `self.interpretation`, `self.message`, `self.model_status`, `self.open_button`, `self.preset_button`, `self.preset_description`, `self.preview_button`, `self.progress`, `self.return_button`, `self.source_label`, `self.threshold`, `self.width`, `self.zoom_button`. Colabora mediante: `AsciiActionButton`, `AsciiComboBox`, `AsciiElidedLabel`, `AsciiPanel`, `QFormLayout`, `QHBoxLayout`, `QLabel`, `QProgressBar`, `QScrollArea`, `QSpinBox`, `WrappingLayout`, `_NeuralRasterView`, `__init__`, `controls.body_layout.addLayout`, `controls.body_layout.addStretch`, `controls.body_layout.addWidget`, `form.addRow`, `form.setContentsMargins`, `form.setFieldGrowthPolicy`, `form.setRowWrapPolicy`, `form.setVerticalSpacing`, `preview_panel.body_layout.addLayout`, `preview_panel.body_layout.addWidget`, `preview_panel.body_layout.setContentsMargins`, `root.addWidget`, `root.setContentsMargins`, `root.setSpacing`, `self._show_preset_description`, `self._sync_enabled`, `self.apply_button.clicked.connect`, `self.apply_button.setProperty`, `self.cancel_button.clicked.connect`, `self.cancel_button.hide`, `self.cancel_button.setEnabled`, `self.compare.addItems`, `self.compare.currentIndexChanged.connect`, `self.controls_scroll.setFrameStyle`, `self.controls_scroll.setMaximumWidth`, `self.controls_scroll.setMinimumWidth`, `self.controls_scroll.setObjectName`, `self.controls_scroll.setWidget`, `self.controls_scroll.setWidgetResizable`, `self.cpu_warning.setObjectName`, `self.detail.hide`, `self.detail.setObjectName`, `self.detail.setRange`, `self.detail.setSuffix`, `self.detail.setValue`, `self.export_button.clicked.connect`, `self.export_button.setEnabled`, `self.fidelity_warning.setObjectName`, `self.image_view.setDragMode`, `self.image_view.setObjectName`, `self.interpretation.addItem`, `self.interpretation.currentIndexChanged.connect`, `self.interpretation.findData`, `self.interpretation.setCurrentIndex`, `self.message.setObjectName`, `self.message.setWordWrap`, `self.model_status.setObjectName`, `self.model_status.setWordWrap`, `self.open_button.clicked.connect`, `self.preset_button.clicked.connect`, `self.preset_description.setObjectName`, `self.preset_description.setWordWrap`, `self.preview_button.clicked.connect`, `self.progress.hide`, `self.progress.setObjectName`, `self.progress.setRange`, `self.progress.setTextVisible`, `self.progress.setValue`, `self.return_button.clicked.connect`, `self.setObjectName`, `self.threshold.setObjectName`, `self.threshold.setRange`, `self.threshold.setSuffix`, `self.threshold.setToolTip`, `self.threshold.setValue`, `self.threshold.valueChanged.connect`, `self.width.addItem`, `self.width.currentIndexChanged.connect`, `self.zoom_button.clicked.connect`, `super`, `toolbar.addWidget`, `toolbar.setObjectName`, `warning.setWordWrap`.
 
-- **`NeuralEdgeView.parameters(self) -> NeuralEdgeParameters`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L224))
+- **`NeuralEdgeView.parameters(self) -> NeuralEdgeParameters`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L223))
   Devuelve `NeuralEdgeParameters`. Colabora mediante: `NeuralEdgeParameters.preset`, `NeuralEdgeParameters.refined`, `round`, `self.interpretation.currentData`, `self.threshold.value`, `self.width.currentData`.
 
-- **`NeuralEdgeView.set_defaults(self, parameters: NeuralEdgeParameters) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L238))
+- **`NeuralEdgeView.set_defaults(self, parameters: NeuralEdgeParameters) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L237))
   Colabora mediante: `control.blockSignals`, `max`, `round`, `self._show_preset_description`, `self.interpretation.findData`, `self.interpretation.setCurrentIndex`, `self.threshold.setValue`, `self.width.findData`, `self.width.setCurrentIndex`, `tuple`, `zip`.
 
-- **`NeuralEdgeView._preset_defaults(self) -> NeuralEdgeParameters`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L253))
+- **`NeuralEdgeView._preset_defaults(self) -> NeuralEdgeParameters`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L252))
   Devuelve `NeuralEdgeParameters`. Colabora mediante: `NeuralEdgeParameters.preset`, `self.interpretation.currentData`.
 
-- **`NeuralEdgeView.set_preset_table(self, table: dict[str, tuple[float, float]] | None) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L260))
+- **`NeuralEdgeView.set_preset_table(self, table: dict[str, tuple[float, float]] | None) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L259))
   Use the active model's calibrated interpretations (None = 1.x calibration). Actualiza estado: `self._preset_table`.
 
-- **`NeuralEdgeView._reset_current_preset(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L264))
+- **`NeuralEdgeView._reset_current_preset(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L263))
   Colabora mediante: `self._invalidate_result`, `self._preset_defaults`, `self.set_defaults`.
 
-- **`NeuralEdgeView._select_preset(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L268))
+- **`NeuralEdgeView._select_preset(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L267))
   Colabora mediante: `bool`, `self._invalidate_result`, `self._preset_defaults`, `self.parameters`, `self.preview_requested.emit`, `self.set_defaults`.
 
-- **`NeuralEdgeView._show_preset_description(self, preset_id: str) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L275))
+- **`NeuralEdgeView._show_preset_description(self, preset_id: str) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L274))
   Colabora mediante: `descriptions.get`, `self.preset_description.setText`.
 
-- **`NeuralEdgeView._manual_controls_changed(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L283))
+- **`NeuralEdgeView._manual_controls_changed(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L282))
   Colabora mediante: `self._invalidate_result`, `self.interpretation.currentText`, `self.preset_description.setText`.
 
-- **`NeuralEdgeView.set_document(self, path: Path | None, image_bgr: np.ndarray | None) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L290))
+- **`NeuralEdgeView.set_document(self, path: Path | None, image_bgr: np.ndarray | None) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L289))
   Actualiza estado: `self._document_available`, `self._metadata`, `self._original`, `self._result`, `self._source_path`. Colabora mediante: `image_bgr.copy`, `self._sync_enabled`, `self.compare.setCurrentIndex`, `self.export_button.setEnabled`, `self.image_view.clear_image`, `self.image_view.set_image`, `self.source_label.setToolTip`, `self.source_label.set_full_text`, `str`.
 
-- **`NeuralEdgeView.show_preview(self, image_bgr: np.ndarray, metadata: dict | None=None) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L309))
+- **`NeuralEdgeView.show_preview(self, image_bgr: np.ndarray, metadata: dict | None=None) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L308))
   Actualiza estado: `self._metadata`, `self._result`. Colabora mediante: `bool`, `image_bgr.copy`, `self._display_comparison`, `self.compare.setCurrentIndex`, `self.export_button.setEnabled`, `self.message.setText`.
 
-- **`NeuralEdgeView._display_comparison(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L317))
+- **`NeuralEdgeView._display_comparison(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L316))
   Colabora mediante: `center`, `rect`, `self.compare.currentIndex`, `self.image_view.centerOn`, `self.image_view.mapToScene`, `self.image_view.setTransform`, `self.image_view.set_image`, `self.image_view.transform`, `self.image_view.viewport`.
 
-- **`NeuralEdgeView._toggle_zoom(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L327))
+- **`NeuralEdgeView._toggle_zoom(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L326))
   Actualiza estado: `self._zoom_actual`, `self.image_view.actual_size`. Colabora mediante: `self.image_view.fit_image`, `self.image_view.resetTransform`, `self.zoom_button.setText`.
 
-- **`NeuralEdgeView._invalidate_result(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L336))
+- **`NeuralEdgeView._invalidate_result(self, *_args) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L335))
   Actualiza estado: `self._metadata`. Colabora mediante: `self.export_button.setEnabled`, `self.message.setText`.
 
-- **`NeuralEdgeView._export_png(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L341))
+- **`NeuralEdgeView._export_png(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L340))
   Colabora mediante: `Path`, `QFileDialog.getSaveFileName`, `QSaveFile`, `bgr_to_qimage`, `endswith`, `image.save`, `image.setText`, `json.dumps`, `output.cancelWriting`, `output.commit`, `output.errorString`, `output.open`, `path.lower`, `self.message.setText`, `self.show_error`, `str`, `validate_export_destination`.
 
-- **`NeuralEdgeView.set_model_status(self, available: bool, message: str) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L370))
+- **`NeuralEdgeView.set_model_status(self, available: bool, message: str) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L369))
   Actualiza estado: `self._metadata`, `self._model_available`. Colabora mediante: `self._sync_enabled`, `self.export_button.setEnabled`, `self.message.setText`, `self.model_status.setText`.
 
-- **`NeuralEdgeView.set_busy(self, busy: bool) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L379))
-  Actualiza estado: `self._busy`. Colabora mediante: `bool`, `self._sync_enabled`, `self.apply_button.setEnabled`, `self.cancel_button.setEnabled`, `self.detail.setEnabled`, `self.export_button.setEnabled`, `self.interpretation.setEnabled`, `self.open_button.setEnabled`, `self.preset_button.setEnabled`, `self.preview_button.setEnabled`, `self.threshold.setEnabled`, `self.width.setEnabled`.
+- **`NeuralEdgeView.set_busy(self, busy: bool) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L378))
+  Actualiza estado: `self._busy`. Colabora mediante: `bool`, `self._sync_enabled`, `self.apply_button.setEnabled`, `self.cancel_button.setEnabled`, `self.cancel_button.setVisible`, `self.detail.setEnabled`, `self.export_button.setEnabled`, `self.interpretation.setEnabled`, `self.open_button.setEnabled`, `self.preset_button.setEnabled`, `self.preview_button.setEnabled`, `self.progress.setVisible`, `self.threshold.setEnabled`, `self.width.setEnabled`.
 
-- **`NeuralEdgeView.set_progress(self, done: int, total: int) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L395))
+- **`NeuralEdgeView.set_progress(self, done: int, total: int) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L396))
   Colabora mediante: `max`, `min`, `self.message.setText`, `self.progress.setRange`, `self.progress.setValue`.
 
-- **`NeuralEdgeView.show_error(self, message: str) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L400))
+- **`NeuralEdgeView.show_error(self, message: str) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L401))
   Colabora mediante: `self.message.setText`.
 
-- **`NeuralEdgeView._sync_enabled(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L403))
+- **`NeuralEdgeView._sync_enabled(self) -> None`** ([código](../kernelft/ui/qt/views/neural_edge_view.py#L404))
   Colabora mediante: `self.apply_button.setEnabled`, `self.preview_button.setEnabled`.
 
 <a id="archivo-kernelft-ui-qt-views-reconstruction-view-py"></a>
@@ -5709,6 +5713,71 @@ Base(s): `object`. [Código](../tests/test_neural_edge.py#L376).
 - **`test_interpretation_rollback_restores_original_balanced_controls()`** ([código](../tests/test_neural_edge.py#L446))
   Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeParameters.refined`, `NeuralEdgeView`, `create_application`, `view.close`, `view.interpretation.parent`, `view.parameters`, `view.preset_button.text`.
 
+<a id="archivo-tests-test-neural-edge-bundled-py"></a>
+
+## `tests/test_neural_edge_bundled.py`
+
+[Archivo](../tests/test_neural_edge_bundled.py) · import: `tests.test_neural_edge_bundled`.
+
+Bundled PiDi-Edge model, the preprocessing contracts, per-model presets and upgrade.
+
+Datos/constantes del módulo: `ROOT`, `BUNDLED`, `V1_SHA256`, `UNION_SHA256`, `GUIDED`.
+
+Dependencias internas: `kernelft.domain.models`, `kernelft.domain.neural_edge`, `kernelft.infrastructure`, `kernelft.infrastructure.files`, `kernelft.infrastructure.neural_edge`.
+
+- **`_contract(**changes) -> dict`** ([código](../tests/test_neural_edge_bundled.py#L27))
+  Devuelve `dict`. Colabora mediante: `json.loads`, `read_text`.
+
+- **`test_bundled_contract_is_pidi_edge_and_matches_its_weights()`** ([código](../tests/test_neural_edge_bundled.py#L31))
+  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeModelContract.read`, `sha256_file`.
+
+- **`test_rgb_input_is_the_image_itself_in_rgb_order()`** ([código](../tests/test_neural_edge_bundled.py#L41))
+  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `build_rgb`, `image.astype`, `np.allclose`, `np.zeros`, `pytest.raises`, `support.any`.
+
+- **`test_contract_rejects_channels_that_do_not_match_the_preprocessing(changes)`** ([código](../tests/test_neural_edge_bundled.py#L58)) · decoradores: `pytest.mark.parametrize('changes', [{'input_channels': GUIDED}, {'preprocessing_id': PREPROCESSING_V2_ID}, {'support_threshold': 0.03}, {'preprocessing_id': 'unknown'}])`
+  Colabora mediante: `NeuralEdgeModelContract.from_mapping`, `_contract`, `pytest.mark.parametrize`, `pytest.raises`.
+
+- **`test_graph_channels_must_match_the_contract(tmp_path)`** ([código](../tests/test_neural_edge_bundled.py#L63))
+  Colabora mediante: `NeuralEdgeModelManager`, `_contract`, `guided.write_text`, `install`, `json.dumps`, `pytest.importorskip`, `pytest.raises`.
+
+- **`test_guidance_v2_uses_fixed_normalization_and_rgb_order()`** ([código](../tests/test_neural_edge_bundled.py#L71))
+  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `build_rgb_guidance_v2`, `features.max`, `features.min`, `max`, `np.allclose`, `np.zeros`.
+
+- **`test_guidance_v2_does_not_depend_on_image_statistics()`** ([código](../tests/test_neural_edge_bundled.py#L85))
+  Unlike v1 (per-image percentile), adding content elsewhere must not rescale a guide. Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `base.copy`, `build_rgb_guidance_v2`, `np.allclose`, `np.full`.
+
+- **`test_presets_come_from_the_model_or_fall_back_to_legacy()`** ([código](../tests/test_neural_edge_bundled.py#L96))
+  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeParameters.preset`, `pytest.raises`.
+
+- **`test_runtime_runs_the_bundled_model_and_remembers_its_contract(tmp_path)`** ([código](../tests/test_neural_edge_bundled.py#L104))
+  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeModelManager`, `OnnxNeuralEdgeRuntime`, `all`, `astype`, `manager.install`, `np.isfinite`, `np.random.default_rng`, `probability.max`, `probability.min`, `pytest.importorskip`, `random`, `runtime.preprocessing_id`, `runtime.preset_table`, `runtime.probability`.
+
+#### Clase `_Settings`
+
+Base(s): `object`. [Código](../tests/test_neural_edge_bundled.py#L119).
+
+- **`_Settings.__init__(self, settings: AppSettings)`** ([código](../tests/test_neural_edge_bundled.py#L120))
+  Actualiza estado: `self.value`.
+
+- **`_Settings.load(self)`** ([código](../tests/test_neural_edge_bundled.py#L123))
+  Devuelve un resultado calculado o una decisión de salida.
+
+- **`_Settings.save(self, settings)`** ([código](../tests/test_neural_edge_bundled.py#L126))
+  Actualiza estado: `self.value`.
+
+- **`test_upgrade_moves_only_users_of_the_previous_bundled_model(tmp_path, previous, source, expected_new)`** ([código](../tests/test_neural_edge_bundled.py#L136)) · decoradores: `pytest.mark.parametrize('previous,source,expected_new', [(V1_SHA256, 'managed', True), (UNION_SHA256, 'managed', True), ('a' * 64, 'managed', False), (UNION_SHA256, 'custom', Fals…`
+  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `AppSettings`, `NeuralEdgeModelManager`, `_Settings`, `bundled_model.seed_model`, `json.loads`, `manager.managed_default_sha256`, `pytest.mark.parametrize`, `read_text`, `replace`.
+
+- **`test_old_history_models_keep_replaying_with_their_own_preprocessing(tmp_path, preprocessing, support, presets)`** ([código](../tests/test_neural_edge_bundled.py#L152)) · decoradores: `pytest.mark.parametrize('preprocessing,support,presets', [(PREPROCESSING_ID, 0.03, None), (PREPROCESSING_V2_ID, 0.0, {'balanced': [0.85, 0.5]})])`
+  Guided models installed by earlier releases still resolve and receive six channels. Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeModelManager`, `OnnxNeuralEdgeRuntime`, `_contract`, `json.dumps`, `manager.install`, `np.zeros`, `payload.pop`, `pytest.mark.parametrize`, `runtime.probability`, `shutil.copy`, `write_text`.
+
+#### Clase `test_old_history_models_keep_replaying_with_their_own_preprocessing.<local>.Session`
+
+Base(s): `object`. [Código](../tests/test_neural_edge_bundled.py#L164).
+
+- **`test_old_history_models_keep_replaying_with_their_own_preprocessing.<local>.Session.run(self, _outputs, feeds)`** ([código](../tests/test_neural_edge_bundled.py#L165))
+  Devuelve un resultado calculado o una decisión de salida. Colabora mediante: `np.zeros`, `seen.append`.
+
 <a id="archivo-tests-test-neural-edge-refinement-study-py"></a>
 
 ## `tests/test_neural_edge_refinement_study.py`
@@ -5726,52 +5795,6 @@ Base(s): `object`. [Código](../tests/test_neural_edge.py#L376).
 
 - **`test_procedural_target_tracks_visible_color_transitions()`** ([código](../tests/test_neural_edge_refinement_study.py#L28))
   Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `fixture`, `np.any`, `np.array_equal`, `np.zeros`.
-
-<a id="archivo-tests-test-neural-edge-union-py"></a>
-
-## `tests/test_neural_edge_union.py`
-
-[Archivo](../tests/test_neural_edge_union.py) · import: `tests.test_neural_edge_union`.
-
-Neural Edge 1.6: bundled Unión 512 model, guidance v2, per-model presets and upgrade.
-
-Datos/constantes del módulo: `ROOT`, `BUNDLED`.
-
-Dependencias internas: `kernelft.domain.models`, `kernelft.domain.neural_edge`, `kernelft.infrastructure`, `kernelft.infrastructure.files`, `kernelft.infrastructure.neural_edge`.
-
-- **`test_bundled_contract_is_union_512_and_matches_its_weights()`** ([código](../tests/test_neural_edge_union.py#L24))
-  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeModelContract.read`, `sha256_file`.
-
-- **`test_guidance_v2_uses_fixed_normalization_and_rgb_order()`** ([código](../tests/test_neural_edge_union.py#L33))
-  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `build_rgb_guidance_v2`, `features.max`, `features.min`, `max`, `np.allclose`, `np.zeros`.
-
-- **`test_guidance_v2_does_not_depend_on_image_statistics()`** ([código](../tests/test_neural_edge_union.py#L47))
-  Unlike v1 (per-image percentile), adding content elsewhere must not rescale a guide. Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `base.copy`, `build_rgb_guidance_v2`, `np.allclose`, `np.full`.
-
-- **`test_presets_come_from_the_model_or_fall_back_to_legacy()`** ([código](../tests/test_neural_edge_union.py#L58))
-  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeParameters.preset`, `pytest.raises`.
-
-- **`test_runtime_runs_the_bundled_model_and_remembers_its_contract(tmp_path)`** ([código](../tests/test_neural_edge_union.py#L66))
-  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeModelManager`, `OnnxNeuralEdgeRuntime`, `all`, `astype`, `manager.install`, `np.isfinite`, `np.random.default_rng`, `probability.max`, `probability.min`, `pytest.importorskip`, `random`, `runtime.preprocessing_id`, `runtime.preset_table`, `runtime.probability`.
-
-#### Clase `_Settings`
-
-Base(s): `object`. [Código](../tests/test_neural_edge_union.py#L81).
-
-- **`_Settings.__init__(self, settings: AppSettings)`** ([código](../tests/test_neural_edge_union.py#L82))
-  Actualiza estado: `self.value`.
-
-- **`_Settings.load(self)`** ([código](../tests/test_neural_edge_union.py#L85))
-  Devuelve un resultado calculado o una decisión de salida.
-
-- **`_Settings.save(self, settings)`** ([código](../tests/test_neural_edge_union.py#L88))
-  Actualiza estado: `self.value`.
-
-- **`test_upgrade_moves_only_users_of_the_previous_bundled_model(tmp_path, previous, source, expected_new)`** ([código](../tests/test_neural_edge_union.py#L97)) · decoradores: `pytest.mark.parametrize('previous,source,expected_new', [('cd1bad739aab75393745b928e4d2cb648961d58b7f184dc5d43d7c8b25ad0722', 'managed', True), ('a' * 64, 'managed', False), ('cd1…`
-  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `AppSettings`, `NeuralEdgeModelManager`, `_Settings`, `bundled_model.seed_model`, `json.loads`, `manager.managed_default_sha256`, `pytest.mark.parametrize`, `read_text`, `replace`.
-
-- **`test_old_history_model_keeps_replaying_with_its_own_preprocessing(tmp_path)`** ([código](../tests/test_neural_edge_union.py#L109))
-  A v1 model installed by an earlier release still resolves and keeps the v1 contract. Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeModelManager`, `folder.mkdir`, `json.dumps`, `json.loads`, `manager.install`, `read_text`, `shutil.copy`, `v1_contract.pop`, `v1_contract.update`, `write_text`.
 
 <a id="archivo-tests-test-preview-cache-py"></a>
 
@@ -6300,7 +6323,7 @@ Base(s): `object`. [Código](../tests/test_qt_neural_background.py#L217).
 Dependencias internas: `kernelft.ui.qt.app`, `kernelft.ui.qt.views.neural_edge_view`.
 
 - **`test_neural_controls_remain_reachable_in_short_window(text_scale)`** ([código](../tests/test_qt_neural_layout.py#L11)) · decoradores: `pytest.mark.parametrize('text_scale', [1, 2])`
-  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeView`, `app.processEvents`, `app.setStyleSheet`, `app.styleSheet`, `center`, `contains`, `control.mapTo`, `control.objectName`, `control.rect`, `create_application`, `load_stylesheet`, `maximum`, `pytest.mark.parametrize`, `re.sub`, `rect`, `scroll.ensureVisible`, `scroll.verticalScrollBar`, `scroll.viewport`, `scroll.widget`, `target.x`, `target.y`, `view.close`, `view.resize`, `view.show`.
+  Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `NeuralEdgeView`, `app.processEvents`, `app.setStyleSheet`, `app.styleSheet`, `center`, `contains`, `control.mapTo`, `control.objectName`, `control.rect`, `create_application`, `load_stylesheet`, `maximum`, `pytest.mark.parametrize`, `re.sub`, `rect`, `scroll.ensureVisible`, `scroll.verticalScrollBar`, `scroll.viewport`, `scroll.widget`, `target.x`, `target.y`, `view.cancel_button.isHidden`, `view.close`, `view.progress.isHidden`, `view.resize`, `view.set_busy`, `view.show`.
 
 <a id="archivo-tests-test-qt-phase3-regressions-py"></a>
 
@@ -7244,6 +7267,29 @@ Dependencias internas: `kernelft.application.document`, `kernelft.domain.kernels
 
 - **`test_zone_and_kernel_drafts_are_independent_per_mode_and_size()`** ([código](../tests/test_zone_kernel.py#L108))
   Comprueba invariantes mediante aserciones; no sustituyen validación de entradas en producción. Colabora mediante: `KernelDrafts`, `ZoneDrafts`, `add`, `kernels.matrix`, `zones.cells`, `zones.reset`.
+
+<a id="archivo-tools-export-pidi-edge-model-py"></a>
+
+## `tools/export_pidi_edge_model.py`
+
+[Archivo](../tools/export_pidi_edge_model.py) · import: `tools.export_pidi_edge_model`.
+
+Export a released PiDi-Edge checkpoint as KernelFT's bundled Neural Edge model. Runs in an environment with torch + onnx and a checkout of github.com/nguille0307/pidi-edge with the v1.0 release weights in ''weights/'': python tools/export_pidi_edge_model.py --pidi-edge <checkout> Writes kernelft/bundled_model/{model.onnx, contract.json} after checking the checkpoint against the repository's published SHA-256 and the ONNX graph against PyTorch.
+
+Datos/constantes del módulo: `ROOT`, `CHECKPOINT`, `PRESETS`.
+
+- **`main() -> None`** ([código](../tools/export_pidi_edge_model.py#L28))
+  Puede lanzar explícitamente: `SystemExit`. Colabora mediante: `Export`, `SystemExit`, `argparse.ArgumentParser`, `build_pidi_edge`, `checkpoint.read_bytes`, `eval`, `float`, `hashlib.sha256`, `hexdigest`, `json.dumps`, `json.loads`, `manual_seed`, `max`, `model`, `model.eval`, `model.load_state_dict`, `model.parameters`, `np.abs`, `numpy`, `onnx_path.read_bytes`, `ort.InferenceSession`, `p.numel`, `parser.add_argument`, `parser.parse_args`, `pidi_edge.resolve`, `print`, `probe.numpy`, `read_text`, `reparameterize`, `session.run`, `str`, `sum`, `sys.path.insert`, `torch.Generator`, `torch.inference_mode`, `torch.load`, `torch.onnx.export`, `torch.rand`, `write_text`.
+
+#### Clase `main.<local>.Export`
+
+Base(s): `torch.nn.Module`. [Código](../tools/export_pidi_edge_model.py#L47).
+
+- **`main.<local>.Export.__init__(self, inner)`** ([código](../tools/export_pidi_edge_model.py#L48))
+  Actualiza estado: `self.inner`. Colabora mediante: `__init__`, `super`.
+
+- **`main.<local>.Export.forward(self, rgb)`** ([código](../tools/export_pidi_edge_model.py#L52))
+  Devuelve un resultado calculado o una decisión de salida. Colabora mediante: `self.inner.forward_export`.
 
 <a id="archivo-tools-generate-architecture-reference-py"></a>
 

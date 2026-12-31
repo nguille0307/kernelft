@@ -24,6 +24,14 @@ from kernelft.infrastructure.resource_budget import inference_threads
 
 PREPROCESSING_ID = "neural-edge-rgb-guidance-v1"          # bundled 1.x model (per-image percentile)
 PREPROCESSING_V2_ID = "neural-edge-specialists-guidance-v2"  # Unión 512: fixed unit-step normalization
+PREPROCESSING_RGB_ID = "pidi-edge-rgb-v1"            # PiDi-Edge: plain RGB, no classical guides
+_GUIDED_CHANNELS = ("R", "G", "B", "sobel_rgb", "scharr_rgb", "laplacian_rgb")
+# Input channels each preprocessing contract produces; the ONNX input must match.
+INPUT_CHANNELS = {
+    PREPROCESSING_ID: _GUIDED_CHANNELS,
+    PREPROCESSING_V2_ID: _GUIDED_CHANNELS,
+    PREPROCESSING_RGB_ID: ("R", "G", "B"),
+}
 # Shown when no model is selected, e.g. after an "editor only" installation.
 NO_MODEL_MESSAGE = "NOT INSTALLED: RUN THE KERNELFT INSTALLER AGAIN AND ADD NEURAL EDGE, OR LOAD A MODEL IN SETTINGS > AI & MODELS"
 POSTPROCESSING_ID = "neural-edge-binary-rgb-v1"
@@ -131,7 +139,9 @@ class NeuralEdgeModelContract:
             or any(value not in "0123456789abcdef" for value in self.model_sha256)
         ):
             raise NeuralEdgeError("model_sha256 must be a lowercase SHA-256 digest")
-        expected = ("R", "G", "B", "sobel_rgb", "scharr_rgb", "laplacian_rgb")
+        if self.preprocessing_id not in PREPROCESSORS:
+            raise NeuralEdgeError("Unsupported Neural Edge preprocessing contract")
+        expected = INPUT_CHANNELS[self.preprocessing_id]
         if self.input_channels != expected:
             raise NeuralEdgeError(f"Expected input channels {expected}")
         if self.color != "RGB" or self.layout != "NCHW" or self.value_range != (0.0, 1.0):
@@ -144,8 +154,6 @@ class NeuralEdgeModelContract:
             raise NeuralEdgeError("recommended_tile must be divisible by stride")
         if not 0 <= self.overlap < self.recommended_tile:
             raise NeuralEdgeError("overlap must be smaller than the tile")
-        if self.preprocessing_id not in PREPROCESSORS:
-            raise NeuralEdgeError("Unsupported Neural Edge preprocessing contract")
         if self.postprocessing_id != POSTPROCESSING_ID:
             raise NeuralEdgeError("Unsupported Neural Edge postprocessing contract")
         NeuralEdgeParameters(
@@ -153,6 +161,9 @@ class NeuralEdgeModelContract:
         )
         if not 0.0 <= self.support_threshold <= 1.0:
             raise NeuralEdgeError("support_threshold must be from 0 to 1")
+        if self.preprocessing_id == PREPROCESSING_RGB_ID and self.support_threshold != 0.0:
+            # There is no classical support without guides: a gate would erase every edge.
+            raise NeuralEdgeError("RGB-only models need support_threshold 0")
         for preset_id, threshold, weak_ratio in self.presets:
             NeuralEdgeParameters.refined(threshold, preset_id=preset_id, weak_ratio=weak_ratio)
 
@@ -251,8 +262,9 @@ class NeuralEdgeModelManager:
             raise NeuralEdgeError("Neural Edge input and output must be FP32")
         input_dims = input_type.shape.dim
         output_dims = output_type.shape.dim
-        if len(input_dims) != 4 or input_dims[1].dim_value != 6:
-            raise NeuralEdgeError("Neural Edge ONNX input must be N×6×H×W")
+        channels = len(contract.input_channels)
+        if len(input_dims) != 4 or input_dims[1].dim_value != channels:
+            raise NeuralEdgeError(f"Neural Edge ONNX input must be N×{channels}×H×W")
         if len(output_dims) != 4 or output_dims[1].dim_value != 1:
             raise NeuralEdgeError("Neural Edge ONNX output must be N×1×H×W")
 
@@ -412,7 +424,19 @@ def build_rgb_guidance_v2(image_bgr: ImageArray) -> tuple[np.ndarray, np.ndarray
     return np.ascontiguousarray(features, dtype=np.float32), guidance.max(axis=2).astype(np.float32)
 
 
-PREPROCESSORS = {PREPROCESSING_ID: build_rgb_guidance, PREPROCESSING_V2_ID: build_rgb_guidance_v2}
+def build_rgb(image_bgr: ImageArray) -> tuple[np.ndarray, np.ndarray]:
+    """Three-channel PiDi-Edge input; without guides the classical support is empty."""
+    if image_bgr.ndim != 3 or image_bgr.shape[2] != 3 or image_bgr.dtype != np.uint8:
+        raise NeuralEdgeError("Neural Edge expects a uint8 BGR image with three channels")
+    rgb = image_bgr[..., ::-1].transpose(2, 0, 1)[None].astype(np.float32) / 255.0
+    return np.ascontiguousarray(rgb), np.zeros(image_bgr.shape[:2], np.float32)
+
+
+PREPROCESSORS = {
+    PREPROCESSING_ID: build_rgb_guidance,
+    PREPROCESSING_V2_ID: build_rgb_guidance_v2,
+    PREPROCESSING_RGB_ID: build_rgb,
+}
 
 
 def compose_rgb_edges(
@@ -763,7 +787,8 @@ class OnnxNeuralEdgeRuntime:
 __all__ = [
     "InstalledNeuralEdgeModel", "NeuralEdgeCancelled", "NeuralEdgeError",
     "NeuralEdgeModelContract", "NeuralEdgeModelManager", "OnnxNeuralEdgeRuntime",
-    "POSTPROCESSING_ID", "PREPROCESSING_ID", "PREPROCESSING_V2_ID", "PREPROCESSORS", "build_rgb_guidance",
+    "POSTPROCESSING_ID", "PREPROCESSING_ID", "PREPROCESSING_RGB_ID", "PREPROCESSING_V2_ID", "PREPROCESSORS",
+    "build_rgb", "build_rgb_guidance",
     "build_rgb_guidance_v2",
     "compose_rgb_edges", "sha256_file",
 ]

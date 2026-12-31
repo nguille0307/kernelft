@@ -15,6 +15,8 @@ def test_neural_controls_remain_reachable_in_short_window(text_scale):
     view = NeuralEdgeView()
     view.resize(700, 300)
     view.show()
+    assert view.cancel_button.isHidden() and view.progress.isHidden()   # nothing to stop yet
+    view.set_busy(True)                                                 # worst case: every control visible
     try:
         app.processEvents()
         scroll = view.controls_scroll
@@ -25,6 +27,8 @@ def test_neural_controls_remain_reachable_in_short_window(text_scale):
             app.processEvents()
             center = control.mapTo(scroll.viewport(), control.rect().center())
             assert scroll.viewport().rect().contains(center), control.objectName()
+        view.set_busy(False)
+        assert view.cancel_button.isHidden() and view.progress.isHidden()
     finally:
         view.close()
         app.setStyleSheet(previous)

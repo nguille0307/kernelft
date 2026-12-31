@@ -23,9 +23,9 @@ def test_changelog_below_neural_and_no_automatic_network(monkeypatch):
     assert 'published as GitHub Releases' in dialog.status.text()
     assert 'private' not in dialog.status.text()
     assert dialog.check_updates.text() == '[ CHECK FOR UPDATES ]'
-    assert list(dialog.version_buttons) == ['1.6.0', '1.5.0', '1.4.0', '1.3.0', '1.2.0', '1.1.0']
-    assert dialog.version_buttons['1.6.0'].property('active') is True
-    assert 'Union 512' in dialog.notes.toPlainText()
+    assert list(dialog.version_buttons) == ['1.7.0', '1.6.0', '1.5.0', '1.4.0', '1.3.0', '1.2.0', '1.1.0']
+    assert dialog.version_buttons['1.7.0'].property('active') is True
+    assert 'PiDi-Edge' in dialog.notes.toPlainText()
     dialog.version_buttons['1.5.0'].click()
     app.processEvents()
     assert 'InstructIR-7D' in dialog.notes.toPlainText()

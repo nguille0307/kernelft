@@ -130,7 +130,7 @@ class NeuralEdgeView(QWidget):
             form.addRow("Interpretation", self.interpretation)
         form.addRow("Sensitivity", self.threshold)
         form.addRow("Nominal width", self.width)
-        self.threshold.setToolTip("Higher sensitivity retains weaker edges. Approved default: 20% (high threshold 0.80).")
+        self.threshold.setToolTip("Higher sensitivity keeps weaker edges, and more texture.")
         controls.body_layout.addLayout(form)
         self.preset_description = QLabel()
         self.preset_description.setObjectName("neural-edge-preset-description")
@@ -147,12 +147,9 @@ class NeuralEdgeView(QWidget):
             self.interpretation.currentIndexChanged.connect(self._select_preset)
         self.threshold.valueChanged.connect(self._manual_controls_changed)
         self.width.currentIndexChanged.connect(self._manual_controls_changed)
-        note = QLabel("EXPERIMENTAL · Thin v2 · 512px tiles")
-        note.setWordWrap(True)
-        controls.body_layout.addWidget(note)
-        self.cpu_warning = QLabel("CPU processing can take time on large images.")
+        self.cpu_warning = QLabel("Large images take longer: everything runs on the CPU.")
         self.cpu_warning.setObjectName("neural-edge-cpu-warning")
-        self.fidelity_warning = QLabel("No detail fusion. Width is nominal; junctions may be wider.")
+        self.fidelity_warning = QLabel("Experimental. Lines can be wider at junctions.")
         self.fidelity_warning.setObjectName("neural-edge-fidelity-warning")
         for warning in (self.cpu_warning, self.fidelity_warning):
             warning.setWordWrap(True)
@@ -166,6 +163,7 @@ class NeuralEdgeView(QWidget):
         self.progress.setRange(0, 1)
         self.progress.setValue(0)
         self.progress.setTextVisible(True)
+        self.progress.hide()  # Shown only while an inference runs.
         controls.body_layout.addWidget(self.progress)
         self.message = QLabel("Open an image and install a validated model in Settings.")
         self.message.setObjectName("neural-edge-message")
@@ -186,6 +184,7 @@ class NeuralEdgeView(QWidget):
             "STOP INFERENCE", object_name="neural-edge-cancel"
         )
         self.cancel_button.setEnabled(False)
+        self.cancel_button.hide()
         self.return_button = AsciiActionButton(
             "BACK TO EDITOR", object_name="neural-edge-return"
         )
@@ -275,7 +274,7 @@ class NeuralEdgeView(QWidget):
     def _show_preset_description(self, preset_id: str) -> None:
         descriptions = {
             "structural": "Main contours with fewer secondary edges.",
-            "balanced": "Current Thin v2 result, preserved pixel for pixel.",
+            "balanced": "Best overall score. Start here.",
             "texture": "More weak edges for hair, fabric and surface detail.",
         }
         self.preset_description.setText(descriptions.get(preset_id, "Custom values."))
@@ -386,6 +385,8 @@ class NeuralEdgeView(QWidget):
         self.preset_button.setEnabled(not busy)
         self.export_button.setEnabled(not busy and bool(self._metadata))
         self.cancel_button.setEnabled(busy)
+        self.cancel_button.setVisible(busy)
+        self.progress.setVisible(busy)
         if not busy:
             self._sync_enabled()
         else:

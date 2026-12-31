@@ -1,11 +1,11 @@
-KernelFT 1.6 — Windows x64
+KernelFT 1.7 — Windows x64
 
 ESPAÑOL
 -------
 KernelFT funciona sin conexión. Las imágenes, la Galería y los modelos de IA se quedan en tu equipo.
 
 En el siguiente paso eliges qué instalar:
-  - Recomendada: editor + Neural Edge (20 MB) + Neural Reconstruction (130 MB).
+  - Recomendada: editor + Neural Edge (1 MB) + Neural Reconstruction (130 MB).
   - Completa: añade el planificador Qwen3-8B (unos 5 GB; necesita mucha RAM).
   - Solo el editor: sin modelos de IA. Neural Edge y Reconstruction aparecen,
     pero piden volver a ejecutar el instalador y añadir los modelos.
@@ -22,7 +22,7 @@ ENGLISH
 KernelFT works offline. Images, the Gallery and the AI models stay on your computer.
 
 Next you choose what to install:
-  - Recommended: editor + Neural Edge (20 MB) + Neural Reconstruction (130 MB).
+  - Recommended: editor + Neural Edge (1 MB) + Neural Reconstruction (130 MB).
   - Full: adds the Qwen3-8B planner (about 5 GB; needs plenty of RAM).
   - Editor only: no AI models. Neural Edge and Reconstruction still appear and ask
     you to run the installer again to add the models.

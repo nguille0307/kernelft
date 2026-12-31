@@ -1,4 +1,4 @@
-# Installing KernelFT 1.6.0 (Windows x64)
+# Installing KernelFT 1.7.0 (Windows x64)
 
 > End-user installation, data locations and model notes. The project overview is in the [README](../README.md).
 
@@ -6,9 +6,9 @@ Windows 10 (1809 or later) and Windows 11 x64. Python, Qt,
 OpenCV and ONNX do not need to be installed separately. Native ARM64 and 32-bit
 Windows builds are not included.
 
-KernelFT 1.6.0 ships Neural Edge Union 512, a security review, a rebuilt guide and an
-installer that lets you choose whether to install the local AI models. All processing
-stays on the computer.
+KernelFT 1.7.0 replaces the Neural Edge model with PiDi-Edge Small: cleaner lines, faster and
+25 times smaller. The installer lets you choose whether to install the local AI models. All
+processing stays on the computer.
 
 Detailed Spanish documentation: [architecture and module relationships](ARQUITECTURA-1.5.md),
 [every published class and function](REFERENCIA-FUNCIONES-1.5.md),
@@ -17,14 +17,14 @@ Detailed Spanish documentation: [architecture and module relationships](ARQUITEC
 ## Download and installation
 
 1. Open the latest KernelFT GitHub Release.
-2. Download `KernelFT-1.6.0-windows-x64-setup.exe` and **every matching numbered `.bin` file** from Assets into the same folder. Keep their original names and check `SHA256SUMS-1.6.0.txt`.
+2. Download `KernelFT-1.7.0-windows-x64-setup.exe` and **every matching numbered `.bin` file** from Assets into the same folder. Keep their original names and check `SHA256SUMS-1.7.0.txt`.
 3. Run Setup, choose the program folder and the installation type, and optionally add a desktop shortcut.
 
 ### What to install
 
 | Type | Includes | Approx. size |
 |---|---|---|
-| **Recommended** (default) | Editor + Neural Edge Union 512 + Neural Reconstruction | ~0.8 GB |
+| **Recommended** (default) | Editor + Neural Edge (PiDi-Edge Small) + Neural Reconstruction | ~0.8 GB |
 | **Full** | Recommended + Qwen3-8B planner | ~5.8 GB |
 | **Editor only** | No AI models | ~0.6 GB |
 | **Custom** | Tick each model separately | — |
@@ -53,7 +53,7 @@ you unticked from the program folder. KernelFT does not upload images, settings 
 ## Updates and changelog
 
 Open **CHANGELOG**, below Neural Edge, to browse the bundled 1.1.0 through
-1.6.0 notes. **CHECK FOR UPDATES** opens the latest GitHub Release in the
+1.7.0 notes. **CHECK FOR UPDATES** opens the latest GitHub Release in the
 default browser. GitHub handles sign-in; KernelFT does not read or store account
 credentials. Close KernelFT and run the newer installer. Setup reuses the previous
 program folder and preserves AppData.
